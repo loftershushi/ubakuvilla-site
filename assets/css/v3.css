@@ -601,3 +601,7 @@ html[lang="ko"] .t-seg{word-break:keep-all;overflow-wrap:anywhere}
 /* 説明つきの表：名前が2行になっても間が開きすぎないよう行間を詰め、1件ごとに少し間を空ける */
 .prose .times-table:has(.sub) td p{line-height:1.55}
 .prose .times-table:has(.sub) td{padding-top:9px;padding-bottom:9px}
+/* 2026-12-01：記事の写真2枚を横に並べる（mashuさん「この2枚は横並びで」）。縦長の写真を2枚、同じ高さで並べ、説明は下に1つ */
+.prose figure.fig-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prose figure.fig-pair img{width:100%;height:100%;aspect-ratio:2/3;object-fit:cover}
+.prose figure.fig-pair figcaption{grid-column:1 / -1;margin-top:0}
