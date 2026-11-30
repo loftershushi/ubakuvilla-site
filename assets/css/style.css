@@ -73,7 +73,7 @@ p:last-child{margin-bottom:0}
 .site-header .logo .logo-dark{display:none}
 .global-nav{display:flex;align-items:center;gap:clamp(18px, 2.4vw, 40px);font-family:var(--f-en-sub);font-size:15px;letter-spacing:.06em}
 .global-nav .reserve-btn{border:1px solid currentColor;padding:3px 16px;font-size:14px;font-family:var(--f-body);letter-spacing:.08em;transition:background-color .4s ease,border-color .4s ease,color .4s ease}   /* 枠・面・文字を同じ速さで変える（2026-11-07） */
-.global-nav .reserve-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--green)}   /* 写真の上では金色に */
+.global-nav .reserve-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--white)}  /* 2026-12-01 mashuさん：マウスを乗せたときの文字は白 */   /* 写真の上では金色に */
 .lang-btn{font-family:var(--f-en-sub);font-size:14px;letter-spacing:.08em;opacity:.85;transition:opacity .3s}
 .lang-btn:hover{opacity:1}
 .drawer-langs{display:flex;gap:18px;margin:0 0 28px}
@@ -110,7 +110,7 @@ p:last-child{margin-bottom:0}
 .drawer-nav li{border-bottom:1px solid rgba(241,235,223,.12)}
 .drawer-nav a{display:block;padding:10px 0}
 .drawer .reserve-wide{display:block;text-align:center;border:1px solid var(--on-green);padding:12px;margin-bottom:40px;letter-spacing:.1em;transition:background-color .4s ease,border-color .4s ease,color .4s ease}
-.drawer .reserve-wide:hover{background:var(--gold);border-color:var(--gold);color:var(--green)}
+.drawer .reserve-wide:hover{background:var(--gold);border-color:var(--gold);color:var(--white)}  /* 上の予約ボタンと同じく白（2026-12-01） */
 
 /* ---------- ヒーロー（ページ最上部の写真） ---------- */
 .hero{position:relative;height:clamp(260px, 36vw, 600px);overflow:hidden;background:var(--cream)}
