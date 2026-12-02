@@ -424,13 +424,14 @@ p:last-child{margin-bottom:0}
 .footer-main .footer-info{max-width:none;grid-template-columns:minmax(300px,auto) auto;gap:24px clamp(32px,4vw,56px);justify-self:end}
 .footer-main .footer-info > :first-child{grid-row:span 2}
 .footer-main .footer-links{display:grid;gap:2px}
-.footer-op{background:#1F372F;padding:clamp(32px,4vw,44px) 0}
-.footer-op .wrap{display:grid !important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px clamp(32px,5vw,64px)}
-.footer-op-brand{display:flex;align-items:center;gap:16px;--logo-color:var(--on-green);--logo-bar:#23A0DA}   /* Ū の横線は東川青 */
-.footer-op-brand small{font-size:11px;letter-spacing:.2em;color:var(--on-green-sub)}
-.footer-op-brand .wordmark{width:clamp(130px,13vw,170px)}
-.footer-op-text{margin:0;font-size:12.5px;line-height:1.9;letter-spacing:.06em;color:var(--on-green-sub)}
-.footer-op-text span{display:block;white-space:nowrap}
+.footer-op{background:#1F372F;padding:clamp(20px,2.4vw,26px) 0}   /* 2026-12-03 mashuさん：縦幅を約3分の1減らす（上下 44px→26px） */
+.footer-op .wrap{display:grid !important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px clamp(32px,5vw,64px)}
+.footer-op-start{display:grid;justify-items:start;gap:6px}   /* 2026-12-03 mashuさん：運営のロゴの下に説明の文。右（名前の並び・©）と同じ2行に */
+.footer-op-brand{display:flex;align-items:center;gap:12px;--logo-color:var(--on-green);--logo-bar:#23A0DA}   /* Ū の横線は東川青 */
+.footer-op-brand small{font-size:11px;line-height:1;letter-spacing:.2em;color:var(--on-green-sub)}
+.footer-op-brand .wordmark{width:clamp(70px,6.6vw,86px);transform:translateY(-11%)}   /* 2026-12-03 mashuさん：「運営」より大きく見えるので 102→86px に。Ū の上の横線の分だけ箱の下に寄って見えるので、文字を「運営」と上下がそろう位置まで上げる（2026-12-03 mashuさん） */   /* 2026-12-03 mashuさん：主張が強いので約6割に（170→102px） */
+.footer-op-text{margin:0;font-size:11.5px;line-height:1.9;letter-spacing:.06em;color:var(--on-green-sub);text-align:start}   /* 2026-12-03 mashuさん：パソコンは改行せず1行、少し小さく */
+.footer-op-text span{display:inline;white-space:nowrap}
 .footer-op-end{display:grid;justify-items:end;gap:6px}
 .footer-copy{font-family:'Jost',sans-serif;font-weight:300;font-size:12px;letter-spacing:.08em;color:var(--on-green-sub)}
 /* UBAKŪ のロゴ（ubaku.jp と同じデータ） */
@@ -526,6 +527,7 @@ p:last-child{margin-bottom:0}
   .footer-main .footer-info{grid-template-columns:minmax(0,1fr);justify-self:start}
   .footer-op .wrap{grid-template-columns:1fr}
   .footer-op-end{justify-items:start}
+  .footer-op-text span{display:block}   /* スマホは幅が足りないので2行 */
   .footer-family{display:grid;grid-template-columns:repeat(2,max-content);gap:8px 28px}   /* ubaku.jp と同じ 2×2 */
   .hero-top .slide:first-child img{object-position:80% 50%}                                /* 看板が見える位置 */
 }
@@ -543,7 +545,7 @@ p:last-child{margin-bottom:0}
    日本語（と繁体字）は左右両端そろえ。英語・韓国語は単語の間が空いてしまうので、世界標準の左そろえ。
    main にかけて下へ受け継がせる。中央ぞろえの場所（予約の帯など）は自分の指定が勝つのでそのまま。
    見出し・キャッチ・写真の説明は、文章ではないので左（または中央）のまま。 */
-main,.footer-op-text{text-align:justify}
+main{text-align:justify}
 main :where(h1,h2,h3,h4,h5,dt,figcaption,.v3-catch):not(:is(.hero-copy,.cta,.rs-best,.facts-row,.choice-catch,[style*="text-align:center"],[style*="text-align: center"]) *){text-align:start}
 main .law td{text-align:justify}
 /* 英語・韓国語の本文は左そろえ。ページ全体がその言語のとき／日本語ページの中の英文のとき。中央ぞろえの場所はそのまま */
