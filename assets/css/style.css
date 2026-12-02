@@ -357,6 +357,21 @@ p:last-child{margin-bottom:0}
 .before-book li{padding-left:1.4em;text-indent:-1.4em}
 .before-book li::before{content:"－ "}
 .before-book .en li{font-family:var(--f-en-sub);font-size:15px;color:var(--sub)}
+/* ご予約の流れ（3ステップ）：丸い番号つきの手順。予約ボタンのすぐ上に置くので下の余白は詰める */
+.book-steps{margin-bottom:clamp(20px, 3vw, 28px)}
+.book-steps ol{list-style:none;margin:0;padding:0;counter-reset:st}
+.book-steps ol>li{counter-increment:st;position:relative;padding-left:2.3em;text-indent:0;margin-top:14px}
+.book-steps ol>li:first-child{margin-top:0}
+.book-steps ol>li::before{content:counter(st);position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-family:var(--f-en);font-size:11px;line-height:20px;text-align:center;text-indent:0}
+.book-steps .st{display:block;font-weight:500;color:var(--green)}
+.book-steps ol p{font-size:13px;margin:4px 0 0}
+body .before-book.book-steps ol ul{margin-top:6px;font-size:13px}
+body .before-book.book-steps ol>li::before{color:#fff}
+/* スマホだけで効く改行（長い英字のかっこ書きを丸ごと次の行へ送り、字の間が開かないように） */
+br.br-sp{display:none}
+@media (max-width:767px){br.br-sp{display:inline}}
+body .before-book.book-steps ol ul li{margin-top:2px;font-size:13px}
+.book-steps .steps-help{font-size:13px;margin:18px 0 0}
 .book{position:relative;display:block;overflow:hidden}
 .book img{width:100%;aspect-ratio:3 / 2;object-fit:cover;filter:brightness(.8)}
 .book .btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--green);color:var(--on-green);padding:16px clamp(28px, 4vw, 56px);text-align:center;letter-spacing:.12em;line-height:1.7;white-space:nowrap;transition:background .4s}
