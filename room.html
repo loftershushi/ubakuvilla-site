@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="ko" href="https://ubakuvilla.com/kr/room">
 <link rel="alternate" hreflang="zh-Hant" href="https://ubakuvilla.com/zh-tw/room">
 <link rel="alternate" hreflang="x-default" href="https://ubakuvilla.com/room">
-<script src="/assets/js/lang.js?v=202612040032"></script>
+<script src="/assets/js/lang.js?v=202612040048"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UBAKU Villa 宇莫別荘">
 <meta property="og:title" content="Room お部屋・最大10名で貸切｜UBAKU Villa 宇莫別荘｜北海道美瑛の一棟貸し別荘・貸切宿">
@@ -28,8 +28,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Murecho:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300&family=Noto+Sans+TC:wght@300&text=%ED%95%9C%EA%B5%AD%EC%96%B4%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css?v=202612040032">
-<link rel="stylesheet" href="/assets/css/v3.css?v=202612040032">
+<link rel="stylesheet" href="/assets/css/style.css?v=202612040048">
+<link rel="stylesheet" href="/assets/css/v3.css?v=202612040048">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UBAKU Villa 宇莫別荘", "item": "https://ubakuvilla.com/"}, {"@type": "ListItem", "position": 2, "name": "Room お部屋・最大10名で貸切", "item": "https://ubakuvilla.com/room"}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6L93L95KH4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var p={};try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('ubaku-me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('ubaku-me');if(localStorage.getItem('ubaku-me'))p.traffic_type='internal';var r=sessionStorage.getItem('ubaku-ref');if(r){sessionStorage.removeItem('ubaku-ref');p.page_referrer=r;}}catch(e){}gtag('config','G-6L93L95KH4',p);})();</script>
@@ -193,6 +193,57 @@
   </div>
 </section>
 
+<!-- 敷地図・間取り図：間取り図の部屋を押すと、その部屋の位置から写真が大きく開く（2026-12-04 mashuさん OK）。部屋の紹介のすぐ後ろ（本棚と、宿での遊びの上）に置く（2026-12-04 mashuさん）。
+     部屋の位置は図に対する％。金の丸の位置（--x・--y）は mashuさんの赤い印。中身は下の fp-data（訳は i18n の pairs）。動きは v3.js -->
+<section class="rm-sec band-paper">
+  <div class="wrap" data-tabs>
+    <div class="rm-title reveal"><span class="block-ja">敷地図・間取り図</span><h2 class="block-title">Layout</h2></div>
+    <div class="rm-tabs" role="tablist"><button type="button" role="tab" aria-selected="true">間取り図</button><button type="button" role="tab" aria-selected="false">敷地図</button></div>
+    <div class="rm-plan is-on fp">
+      <p class="fp-hint">お部屋を押すと写真が大きく開きます。</p>
+      <div class="fp-map">
+        <img src="/assets/img/room-floorplan.webp" alt="間取り図（Floor Plan）：1階にリビング・ダイニング・キッチン・寝室2室・洗面・浴室、2階に寝室1室と多目的スペース" width="3262" height="1650" loading="lazy">
+        <button type="button" class="fp-hot" data-i="0" style="left:27.6%;top:17.8%;width:14.9%;height:28.7%"><i style="--x:17.4%;--y:61%"></i></button>
+        <button type="button" class="fp-hot" data-i="1" style="left:27.6%;top:46.5%;width:14.9%;height:27.2%"><i style="--x:87.2%;--y:35.7%"></i></button>
+        <button type="button" class="fp-hot" data-i="2" style="left:42.7%;top:47.4%;width:11.3%;height:29.6%"><i style="--x:22.1%;--y:11.5%"></i></button>
+        <button type="button" class="fp-hot" data-i="3" style="left:42.7%;top:17.6%;width:11.3%;height:29.4%"><i style="--x:15.9%;--y:82%"></i></button>
+        <button type="button" class="fp-hot" data-i="4" style="left:4.6%;top:18.3%;width:14.9%;height:28.8%"><i style="--x:89.9%;--y:90.3%"></i></button>
+        <button type="button" class="fp-hot" data-i="5" style="left:4.8%;top:47.9%;width:14.7%;height:29.2%"><i style="--x:88%;--y:12%"></i></button>
+        <button type="button" class="fp-hot" data-i="6" style="left:83%;top:25.9%;width:13%;height:36.9%"><i style="--x:12.3%;--y:68%"></i></button>
+        <button type="button" class="fp-hot" data-i="7" style="left:63.9%;top:33.4%;width:11.2%;height:29.4%"><i style="--x:88%;--y:12%"></i></button>
+        <div class="fp-veil" hidden></div>
+        <div class="fp-pop" hidden role="dialog" aria-label="お部屋の写真">
+          <figure class="fp-photo"><img src="/assets/img/story-living.webp" alt="" width="1600" height="1067">
+            <button type="button" class="fp-nav prev" aria-label="前のお部屋"></button><button type="button" class="fp-nav next" aria-label="次のお部屋"></button>
+          </figure>
+          <div class="fp-cap"><p class="fp-name"></p><p class="fp-beds"></p><p class="fp-desc"></p></div>
+          <button type="button" class="fp-close" aria-label="閉じる"></button>
+        </div>
+      </div>
+      <!-- 図が小さいスマホでも選べるよう、部屋の名前のボタンも並べる（折り返す・横スクロールなし） -->
+      <div class="fp-chips">
+        <span class="fl">1F</span>
+        <button type="button" data-i="0">リビング</button><button type="button" data-i="1">ダイニング</button><button type="button" data-i="2">キッチン</button><button type="button" data-i="3">洗面・浴室</button><button type="button" data-i="4">寝室A</button><button type="button" data-i="5">寝室B</button>
+        <span class="fl">2F</span>
+        <button type="button" data-i="6">寝室C</button><button type="button" data-i="7">多目的スペース</button>
+      </div>
+      <!-- 部屋ごとの中身（見えない。v3.js が読む）。正：Notion「施設運用ファクト集」と、このページの文 -->
+      <ul class="fp-data" hidden>
+        <li data-f="1F"><img data-src="/assets/img/story-living.webp" alt="100インチスクリーンのあるリビング"><b>リビング</b><em>Living Room</em><span class="bd"></span><span class="ds">100インチのスクリーンがあるリビング。大きな窓から光が入り昼はくつろぐラウンジに、夜は映画館のように。</span></li>
+        <li data-f="1F"><img data-src="/assets/img/room-dining.webp" alt="ペンダントライトのあるダイニング"><b>ダイニング</b><em>Dining Room</em><span class="bd"></span><span class="ds">大きなダイニングテーブルを囲んでみんなで食事ができます。キッチンのすぐ隣です。</span></li>
+        <li data-f="1F"><img data-src="/assets/img/room-kitchen-1.webp" alt="窓の大きなキッチン"><b>キッチン</b><em>Kitchen</em><span class="bd"></span><span class="ds">ガスコンロ・オーブン・炊飯器・調理器具・食器がそろっています（調味料はご用意していません）。</span></li>
+        <li data-f="1F"><img data-src="/assets/img/room-washroom.webp" alt="ふたつ並んだ洗面台"><b>洗面・浴室</b><em>Bath &amp; Washroom</em><span class="bd"></span><span class="ds">洗面台は2つ。洗濯機もここにあります。浴室にはシャワーとお風呂、浴室乾燥機があります。</span></li>
+        <li data-f="1F"><img data-src="/assets/img/room-bed-3.webp" alt="ベッドが2台並ぶ寝室"><b>寝室A</b><em>Bedroom A</em><span class="bd">ダブルベッド 2台／4名</span><span class="ds">ダブルベッドが2台並ぶいちばん広い寝室です。</span></li>
+        <li data-f="1F"><img data-src="/assets/img/room-bed-2.webp" alt="寝室"><b>寝室B</b><em>Bedroom B</em><span class="bd">クイーンベッド 1台／2名</span><span class="ds">カーペットと間接照明の落ち着いた寝室です。</span></li>
+        <li data-f="2F"><img data-src="/assets/img/room-bed-1.webp" alt="窓のある寝室"><b>寝室C</b><em>Bedroom C</em><span class="bd">クイーンベッド 1台／2名</span><span class="ds">2階の寝室。ウォークインクローゼットがあります。</span></li>
+        <li data-f="2F"><img data-src="/assets/img/room-flex.webp" alt="ワークスペースにもなる多目的スペース"><b>多目的スペース</b><em>Flexible Space</em><span class="bd">シングル敷布団 2組／2名</span><span class="ds">ワークスペースやヨガに。人数が多いときは寝室としても使えます。</span></li>
+      </ul>
+      <p class="fp-big"><a class="u-link" href="/assets/img/room-floorplan.webp" target="_blank" rel="noopener">間取り図を大きく見る</a></p>
+    </div>
+    <figure class="rm-plan"><a href="/assets/img/room-layout.webp" target="_blank" rel="noopener"><img src="/assets/img/room-layout.webp" alt="敷地図（Property Layout）：道路側の入口から車で入り、建物の横に駐車できます" loading="lazy"></a></figure>
+  </div>
+</section>
+
 <!-- 本棚と、宿での遊び -->
 <section class="rm-sec band-cream">
   <div class="wrap">
@@ -255,59 +306,8 @@
   </div>
 </section>
 
-<!-- 敷地図・間取り図：間取り図の部屋を押すと、その部屋の位置から写真が大きく開く（2026-12-04 mashuさん OK）。
-     部屋の位置は図に対する％。金の丸の位置（--x・--y）は mashuさんの赤い印。中身は下の fp-data（訳は i18n の pairs）。動きは v3.js -->
-<section class="rm-sec band-white">
-  <div class="wrap" data-tabs>
-    <div class="rm-title reveal"><span class="block-ja">敷地図・間取り図</span><h2 class="block-title">Layout</h2></div>
-    <div class="rm-tabs" role="tablist"><button type="button" role="tab" aria-selected="true">間取り図</button><button type="button" role="tab" aria-selected="false">敷地図</button></div>
-    <div class="rm-plan is-on fp">
-      <p class="fp-hint">お部屋を押すと写真が大きく開きます。</p>
-      <div class="fp-map">
-        <img src="/assets/img/room-floorplan.webp" alt="間取り図（Floor Plan）：1階にリビング・ダイニング・キッチン・寝室2室・洗面・浴室、2階に寝室1室と多目的スペース" width="3262" height="1650" loading="lazy">
-        <button type="button" class="fp-hot" data-i="0" style="left:27.6%;top:17.8%;width:14.9%;height:28.7%"><i style="--x:17.4%;--y:61%"></i></button>
-        <button type="button" class="fp-hot" data-i="1" style="left:27.6%;top:46.5%;width:14.9%;height:27.2%"><i style="--x:87.2%;--y:35.7%"></i></button>
-        <button type="button" class="fp-hot" data-i="2" style="left:42.7%;top:47.4%;width:11.3%;height:29.6%"><i style="--x:22.1%;--y:11.5%"></i></button>
-        <button type="button" class="fp-hot" data-i="3" style="left:42.7%;top:17.6%;width:11.3%;height:29.4%"><i style="--x:15.9%;--y:82%"></i></button>
-        <button type="button" class="fp-hot" data-i="4" style="left:4.6%;top:18.3%;width:14.9%;height:28.8%"><i style="--x:89.9%;--y:90.3%"></i></button>
-        <button type="button" class="fp-hot" data-i="5" style="left:4.8%;top:47.9%;width:14.7%;height:29.2%"><i style="--x:88%;--y:12%"></i></button>
-        <button type="button" class="fp-hot" data-i="6" style="left:83%;top:25.9%;width:13%;height:36.9%"><i style="--x:12.3%;--y:68%"></i></button>
-        <button type="button" class="fp-hot" data-i="7" style="left:63.9%;top:33.4%;width:11.2%;height:29.4%"><i style="--x:88%;--y:12%"></i></button>
-        <div class="fp-veil" hidden></div>
-        <div class="fp-pop" hidden role="dialog" aria-label="お部屋の写真">
-          <figure class="fp-photo"><img src="/assets/img/story-living.webp" alt="" width="1600" height="1067">
-            <button type="button" class="fp-nav prev" aria-label="前のお部屋"></button><button type="button" class="fp-nav next" aria-label="次のお部屋"></button>
-          </figure>
-          <div class="fp-cap"><p class="fp-name"></p><p class="fp-beds"></p><p class="fp-desc"></p></div>
-          <button type="button" class="fp-close" aria-label="閉じる"></button>
-        </div>
-      </div>
-      <!-- 図が小さいスマホでも選べるよう、部屋の名前のボタンも並べる（折り返す・横スクロールなし） -->
-      <div class="fp-chips">
-        <span class="fl">1F</span>
-        <button type="button" data-i="0">リビング</button><button type="button" data-i="1">ダイニング</button><button type="button" data-i="2">キッチン</button><button type="button" data-i="3">洗面・浴室</button><button type="button" data-i="4">寝室A</button><button type="button" data-i="5">寝室B</button>
-        <span class="fl">2F</span>
-        <button type="button" data-i="6">寝室C</button><button type="button" data-i="7">多目的スペース</button>
-      </div>
-      <!-- 部屋ごとの中身（見えない。v3.js が読む）。正：Notion「施設運用ファクト集」と、このページの文 -->
-      <ul class="fp-data" hidden>
-        <li data-f="1F"><img data-src="/assets/img/story-living.webp" alt="100インチスクリーンのあるリビング"><b>リビング</b><em>Living Room</em><span class="bd"></span><span class="ds">100インチのスクリーンがあるリビング。大きな窓から光が入り昼はくつろぐラウンジに、夜は映画館のように。</span></li>
-        <li data-f="1F"><img data-src="/assets/img/room-dining.webp" alt="ペンダントライトのあるダイニング"><b>ダイニング</b><em>Dining Room</em><span class="bd"></span><span class="ds">大きなダイニングテーブルを囲んでみんなで食事ができます。キッチンのすぐ隣です。</span></li>
-        <li data-f="1F"><img data-src="/assets/img/room-kitchen-1.webp" alt="窓の大きなキッチン"><b>キッチン</b><em>Kitchen</em><span class="bd"></span><span class="ds">ガスコンロ・オーブン・炊飯器・調理器具・食器がそろっています（調味料はご用意していません）。</span></li>
-        <li data-f="1F"><img data-src="/assets/img/room-washroom.webp" alt="ふたつ並んだ洗面台"><b>洗面・浴室</b><em>Bath &amp; Washroom</em><span class="bd"></span><span class="ds">洗面台は2つ。洗濯機もここにあります。浴室にはシャワーとお風呂、浴室乾燥機があります。</span></li>
-        <li data-f="1F"><img data-src="/assets/img/room-bed-3.webp" alt="ベッドが2台並ぶ寝室"><b>寝室A</b><em>Bedroom A</em><span class="bd">ダブルベッド 2台／4名</span><span class="ds">ダブルベッドが2台並ぶいちばん広い寝室です。</span></li>
-        <li data-f="1F"><img data-src="/assets/img/room-bed-2.webp" alt="寝室"><b>寝室B</b><em>Bedroom B</em><span class="bd">クイーンベッド 1台／2名</span><span class="ds">カーペットと間接照明の落ち着いた寝室です。</span></li>
-        <li data-f="2F"><img data-src="/assets/img/room-bed-1.webp" alt="窓のある寝室"><b>寝室C</b><em>Bedroom C</em><span class="bd">クイーンベッド 1台／2名</span><span class="ds">2階の寝室。ウォークインクローゼットがあります。</span></li>
-        <li data-f="2F"><img data-src="/assets/img/room-flex.webp" alt="ワークスペースにもなる多目的スペース"><b>多目的スペース</b><em>Flexible Space</em><span class="bd">シングル敷布団 2組／2名</span><span class="ds">ワークスペースやヨガに。人数が多いときは寝室としても使えます。</span></li>
-      </ul>
-      <p class="fp-big"><a class="u-link" href="/assets/img/room-floorplan.webp" target="_blank" rel="noopener">間取り図を大きく見る</a></p>
-    </div>
-    <figure class="rm-plan"><a href="/assets/img/room-layout.webp" target="_blank" rel="noopener"><img src="/assets/img/room-layout.webp" alt="敷地図（Property Layout）：道路側の入口から車で入り、建物の横に駐車できます" loading="lazy"></a></figure>
-  </div>
-</section>
-
 <!-- FAQ への入口 -->
-<section class="rm-sec band-paper">
+<section class="rm-sec band-white">
   <div class="wrap">
     <div class="rm-duo">
       <div>
@@ -373,7 +373,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=202612040032"></script>
-<script src="/assets/js/v3.js?v=202612040032"></script>
+<script src="/assets/js/main.js?v=202612040048"></script>
+<script src="/assets/js/v3.js?v=202612040048"></script>
 </body>
 </html>
