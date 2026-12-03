@@ -297,7 +297,8 @@
 
   /* ---------- 敷地図と間取り図の切り替え ---------- */
   document.querySelectorAll('[data-tabs]').forEach(function (box) {
-    var btns = box.querySelectorAll('button'), panes = box.querySelectorAll('.rm-plan');
+    // 上のタブだけを見る（間取り図の中の部屋のボタンと混ざらないように・2026-12-04）
+    var btns = box.querySelectorAll('.rm-tabs button'), panes = box.querySelectorAll('.rm-plan');
     btns.forEach(function (b, i) {
       b.addEventListener('click', function () {
         btns.forEach(function (x, n) { x.setAttribute('aria-selected', n === i ? 'true' : 'false'); });
@@ -305,6 +306,127 @@
       });
     });
   });
+
+  /* ---------- 押せる間取り図（Room の Layout・2026-12-04） ----------
+     部屋（図の上の枠、または下の名前のボタン）を押すと、その部屋の位置から写真が大きく開く。
+     パソコン＝間取り図の中に収める／スマホ＝画面の中央。前後の部屋へ送れる。中身はページの .fp-data から読む（4言語とも同じ形） */
+  (function () {
+    var box = document.querySelector('.fp');
+    if (!box) return;
+    var rooms = Array.prototype.map.call(box.querySelectorAll('.fp-data li'), function (li) {
+      var im = li.querySelector('img');
+      return { f: li.dataset.f, src: im.dataset.src, alt: im.alt, name: li.querySelector('b').innerHTML,
+               en: li.querySelector('em').innerHTML, b: li.querySelector('.bd').innerHTML, d: li.querySelector('.ds').innerHTML };
+    });
+    var map = box.querySelector('.fp-map'), hots = box.querySelectorAll('.fp-hot'), chips = box.querySelectorAll('.fp-chips button');
+    var pop = box.querySelector('.fp-pop'), veil = box.querySelector('.fp-veil'), img = pop.querySelector('img');
+    var cur = 0, closing = null, loaded = false;
+    // 図の上の枠に、読み上げ用の部屋の名前を付ける
+    hots.forEach(function (h) { h.setAttribute('aria-label', rooms[+h.dataset.i].name.replace(/<[^>]+>/g, '')); });
+    // 写真は、最初に部屋を押したときにまとめて読み込む（ページを開いたときは重くしない）
+    function preload() { if (loaded) return; loaded = true; rooms.forEach(function (r) { var p = new Image(); p.src = r.src; }); }
+
+    // 写真と文字を、その部屋の中身に入れかえる
+    function fill(i) {
+      var r = rooms[i];
+      img.src = r.src; img.alt = r.alt;
+      // 英語以外は小さく英語の名前を添える（英語のページは同じ名前が2回出るので付けない）
+      var sub = (r.en && r.en !== r.name) ? '<span>' + r.en + '</span>' : '';
+      pop.querySelector('.fp-name').innerHTML = '<small>' + r.f + '</small>' + r.name + sub;
+      pop.querySelector('.fp-beds').innerHTML = r.b;
+      // 段落の最後の行が1〜2文字だけにならないよう、最後の言葉はいっしょに折り返す（日本語は4文字・ほかは最後の2語）
+      var d = r.d;
+      if (/[\u3040-\u30ff\u4e00-\u9fff]$|[。）]$/.test(d) && !/ /.test(d.slice(-6))) d = d.replace(/(.{4})$/, '<span class="nb">$1</span>');
+      else d = d.replace(/(\S+ \S+)$/, '<span class="nb">$1</span>');
+      pop.querySelector('.fp-desc').innerHTML = d;
+      hots.forEach(function (h) { h.classList.toggle('is-on', +h.dataset.i === i); });
+      chips.forEach(function (c) { c.classList.toggle('is-on', +c.dataset.i === i); });
+      cur = i;
+    }
+    var isSp = function () { return innerWidth < 768; };
+    // 開いたときの大きさと位置
+    function place() {
+      var sp = isSp(), w;
+      pop.classList.toggle('is-sp', sp); veil.classList.toggle('is-sp', sp);
+      pop.style.transform = 'none'; pop.style.left = pop.style.top = '0px';
+      if (sp) {
+        w = innerWidth - 24; pop.style.width = w + 'px';
+        pop.style.left = '12px'; pop.style.top = Math.max(12, (innerHeight - pop.offsetHeight) / 2) + 'px';
+      } else {
+        var mw = map.clientWidth, mh = map.clientHeight;
+        w = Math.min(mw * 0.78, (mh * 0.94 - 110) * 1.5);
+        pop.style.width = w + 'px';
+        pop.style.left = (mw - w) / 2 + 'px'; pop.style.top = Math.max(8, (mh - pop.offsetHeight) / 2) + 'px';
+      }
+    }
+    // 押した部屋の枠の大きさまで縮めた形（ここから大きくなる・ここへ戻って閉じる）
+    function shrinkTo(i) {
+      var h = hots[i].getBoundingClientRect(), p = pop.getBoundingClientRect();
+      var s = Math.max(h.width / p.width, 0.08);
+      var dx = (h.left + h.width / 2) - (p.left + p.width * s / 2), dy = (h.top + h.height / 2) - (p.top + p.height * s / 2);
+      return 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
+    }
+    function open(i) {
+      preload();
+      if (closing) { clearTimeout(closing); closing = null; }
+      if (!pop.hidden && pop.classList.contains('is-on')) {   // 開いているときは写真だけ入れかえる
+        img.classList.add('is-out');
+        setTimeout(function () { fill(i); img.classList.remove('is-out'); }, 200);
+        return;
+      }
+      fill(i);
+      // スマホは画面の中央に出すので、いちばん手前に出せるよう body の直下へ移す（右下の丸いボタンより前に）
+      if (isSp()) { document.body.appendChild(veil); document.body.appendChild(pop); }
+      pop.hidden = false; veil.hidden = false;
+      pop.style.transition = 'none';
+      place();
+      pop.style.transform = shrinkTo(i);                      // まず部屋の大きさにして
+      pop.offsetWidth;                                        // （いったん画面に反映させてから）
+      pop.style.transition = '';
+      requestAnimationFrame(function () {                     // ゆっくり大きくする
+        pop.style.transform = 'none'; pop.classList.add('is-on'); veil.classList.add('is-on');
+      });
+      // パソコンで写真の下が画面の外に出るときは、写真が全部見えるところまでそっと動かす
+      if (!isSp()) {
+        var r = map.getBoundingClientRect(), t = parseFloat(pop.style.top), b = r.top + t + pop.offsetHeight;
+        if (b > innerHeight - 16) window.scrollBy({ top: Math.min(b - innerHeight + 24, r.top + t - 90), behavior: 'smooth' });
+      }
+      pop.querySelector('.fp-close').focus({ preventScroll: true });
+    }
+    function close() {
+      if (pop.hidden) return;
+      pop.style.transform = shrinkTo(cur);                    // 押した部屋へ縮んで戻る
+      pop.classList.remove('is-on'); veil.classList.remove('is-on');
+      closing = setTimeout(function () {
+        pop.hidden = true; veil.hidden = true; closing = null;
+        if (pop.parentNode !== map) { map.appendChild(veil); map.appendChild(pop); }   // 元の場所（間取り図の中）へ戻す
+      }, 500);
+    }
+    function step(d) { open((cur + d + rooms.length) % rooms.length); }
+
+    hots.forEach(function (h) { h.addEventListener('click', function () { open(+h.dataset.i); }); });
+    chips.forEach(function (c) { c.addEventListener('click', function () { open(+c.dataset.i); }); });
+    pop.querySelector('.fp-close').addEventListener('click', close);
+    pop.querySelector('.prev').addEventListener('click', function () { step(-1); });
+    pop.querySelector('.next').addEventListener('click', function () { step(1); });
+    veil.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+      if (pop.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+    // 写真を左右に指でなでると、前後の部屋へ
+    var sx = null;
+    pop.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    pop.addEventListener('touchend', function (e) {
+      if (sx === null) return; var d = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(d) > 50) step(d < 0 ? 1 : -1);
+    });
+    // 画面の向き・大きさが変わったら置き直す
+    //（スクロールで閉じる仕組みは、iPhone では押しただけで小さなスクロールが起きて開いた直後に閉じるので入れない）
+    addEventListener('resize', function () { if (!pop.hidden) { pop.style.transition = 'none'; place(); pop.offsetWidth; pop.style.transition = ''; } });
+  })();
 
   /* ---------- 10. ニュース一覧 ---------- */
   var cards = document.querySelector('.news-cards');

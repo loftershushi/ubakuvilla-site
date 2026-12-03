@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="ko" href="https://ubakuvilla.com/kr/room">
 <link rel="alternate" hreflang="zh-Hant" href="https://ubakuvilla.com/zh-tw/room">
 <link rel="alternate" hreflang="x-default" href="https://ubakuvilla.com/room">
-<script src="/assets/js/lang.js?v=202612032316"></script>
+<script src="/assets/js/lang.js?v=202612040032"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UBAKU Villa 宇莫別荘">
 <meta property="og:title" content="Room · Sleeps 10 | UBAKU Villa 宇莫別荘 | Private Villa Rental in Biei, Hokkaido">
@@ -28,8 +28,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Murecho:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300&family=Noto+Sans+TC:wght@300&text=%ED%95%9C%EA%B5%AD%EC%96%B4%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css?v=202612032316">
-<link rel="stylesheet" href="/assets/css/v3.css?v=202612032316">
+<link rel="stylesheet" href="/assets/css/style.css?v=202612040032">
+<link rel="stylesheet" href="/assets/css/v3.css?v=202612040032">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UBAKU Villa 宇莫別荘", "item": "https://ubakuvilla.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Room · Sleeps 10", "item": "https://ubakuvilla.com/en/room"}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6L93L95KH4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var p={};try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('ubaku-me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('ubaku-me');if(localStorage.getItem('ubaku-me'))p.traffic_type='internal';var r=sessionStorage.getItem('ubaku-ref');if(r){sessionStorage.removeItem('ubaku-ref');p.page_referrer=r;}}catch(e){}gtag('config','G-6L93L95KH4',p);})();</script>
@@ -252,7 +252,45 @@
   <div class="wrap" data-tabs>
     <div class="rm-title reveal"><h2 class="block-title">Layout</h2></div>
     <div class="rm-tabs" role="tablist"><button type="button" role="tab" aria-selected="true">Floor Plan</button><button type="button" role="tab" aria-selected="false">Property Layout</button></div>
-    <figure class="rm-plan is-on"><a href="/assets/img/room-floorplan.webp" target="_blank" rel="noopener"><img src="/assets/img/room-floorplan.webp" alt="Floor plan: living room, dining room, kitchen, two bedrooms, washroom and bathroom on the first floor; one bedroom and the flexible space on the second floor" loading="lazy"></a></figure>
+    <div class="rm-plan is-on fp">
+      <p class="fp-hint">Select a room to open <span class="nb">its photo.</span></p>
+      <div class="fp-map">
+        <img src="/assets/img/room-floorplan.webp" alt="Floor plan: living room, dining room, kitchen, two bedrooms, washroom and bathroom on the first floor; one bedroom and the flexible space on the second floor" width="3262" height="1650" loading="lazy">
+        <button type="button" class="fp-hot" data-i="0" style="left:27.6%;top:17.8%;width:14.9%;height:28.7%"><i style="--x:17.4%;--y:61%"></i></button>
+        <button type="button" class="fp-hot" data-i="1" style="left:27.6%;top:46.5%;width:14.9%;height:27.2%"><i style="--x:87.2%;--y:35.7%"></i></button>
+        <button type="button" class="fp-hot" data-i="2" style="left:42.7%;top:47.4%;width:11.3%;height:29.6%"><i style="--x:22.1%;--y:11.5%"></i></button>
+        <button type="button" class="fp-hot" data-i="3" style="left:42.7%;top:17.6%;width:11.3%;height:29.4%"><i style="--x:15.9%;--y:82%"></i></button>
+        <button type="button" class="fp-hot" data-i="4" style="left:4.6%;top:18.3%;width:14.9%;height:28.8%"><i style="--x:89.9%;--y:90.3%"></i></button>
+        <button type="button" class="fp-hot" data-i="5" style="left:4.8%;top:47.9%;width:14.7%;height:29.2%"><i style="--x:88%;--y:12%"></i></button>
+        <button type="button" class="fp-hot" data-i="6" style="left:83%;top:25.9%;width:13%;height:36.9%"><i style="--x:12.3%;--y:68%"></i></button>
+        <button type="button" class="fp-hot" data-i="7" style="left:63.9%;top:33.4%;width:11.2%;height:29.4%"><i style="--x:88%;--y:12%"></i></button>
+        <div class="fp-veil" hidden></div>
+        <div class="fp-pop" hidden role="dialog" aria-label="Room photo">
+          <figure class="fp-photo"><img src="/assets/img/story-living.webp" alt="" width="1600" height="1067">
+            <button type="button" class="fp-nav prev" aria-label="Previous room"></button><button type="button" class="fp-nav next" aria-label="Next room"></button>
+          </figure>
+          <div class="fp-cap"><p class="fp-name"></p><p class="fp-beds"></p><p class="fp-desc"></p></div>
+          <button type="button" class="fp-close" aria-label="Close"></button>
+        </div>
+      </div>
+            <div class="fp-chips">
+        <span class="fl">1F</span>
+        <button type="button" data-i="0">Living Room</button><button type="button" data-i="1">Dining Room</button><button type="button" data-i="2">Kitchen</button><button type="button" data-i="3">Bath &amp; Washroom</button><button type="button" data-i="4">Bedroom A</button><button type="button" data-i="5">Bedroom B</button>
+        <span class="fl">2F</span>
+        <button type="button" data-i="6">Bedroom C</button><button type="button" data-i="7">Flexible Space</button>
+      </div>
+            <ul class="fp-data" hidden>
+        <li data-f="1F"><img data-src="/assets/img/story-living.webp" alt="Living room with a 100-inch screen"><b>Living Room</b><em>Living Room</em><span class="bd"></span><span class="ds">The living room with a 100-inch screen. Light pours in through the large windows: a lounge by day and a cinema by night.</span></li>
+        <li data-f="1F"><img data-src="/assets/img/room-dining.webp" alt="Dining room with pendant lights"><b>Dining Room</b><em>Dining Room</em><span class="bd"></span><span class="ds">Gather around the large dining table for meals together. The kitchen is right next door.</span></li>
+        <li data-f="1F"><img data-src="/assets/img/room-kitchen-1.webp" alt="Kitchen with large windows"><b>Kitchen</b><em>Kitchen</em><span class="bd"></span><span class="ds">A gas stove, oven, rice cooker, cookware and dishes are all here (seasonings are not provided).</span></li>
+        <li data-f="1F"><img data-src="/assets/img/room-washroom.webp" alt="Double washbasins"><b>Bath &amp; Washroom</b><em>Bath &amp; Washroom</em><span class="bd"></span><span class="ds">Two washbasins, and the washing machine is here too. The bathroom has a shower, a bathtub and a bathroom dryer.</span></li>
+        <li data-f="1F"><img data-src="/assets/img/room-bed-3.webp" alt="Bedroom with two beds"><b>Bedroom A</b><em>Bedroom A</em><span class="bd">2 double beds / 4 guests</span><span class="ds">The largest bedroom, with two double beds side by side.</span></li>
+        <li data-f="1F"><img data-src="/assets/img/room-bed-2.webp" alt="Bedroom"><b>Bedroom B</b><em>Bedroom B</em><span class="bd">1 queen bed / 2 guests</span><span class="ds">A calm bedroom with carpet and soft indirect lighting.</span></li>
+        <li data-f="2F"><img data-src="/assets/img/room-bed-1.webp" alt="Bedroom with a window"><b>Bedroom C</b><em>Bedroom C</em><span class="bd">1 queen bed / 2 guests</span><span class="ds">The bedroom on the second floor, with a walk-in closet.</span></li>
+        <li data-f="2F"><img data-src="/assets/img/room-flex.webp" alt="Flexible space that doubles as a workspace"><b>Flexible Space</b><em>Flexible Space</em><span class="bd">2 single futons / 2 guests</span><span class="ds">For work or yoga. It can also be a bedroom for larger groups.</span></li>
+      </ul>
+      <p class="fp-big"><a class="u-link" href="/assets/img/room-floorplan.webp" target="_blank" rel="noopener">View the floor plan in full size</a></p>
+    </div>
     <figure class="rm-plan"><a href="/assets/img/room-layout.webp" target="_blank" rel="noopener"><img src="/assets/img/room-layout.webp" alt="Property layout: drive in from the road and park beside the house" loading="lazy"></a></figure>
   </div>
 </section>
@@ -320,7 +358,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=202612032316"></script>
-<script src="/assets/js/v3.js?v=202612032316"></script>
+<script src="/assets/js/main.js?v=202612040032"></script>
+<script src="/assets/js/v3.js?v=202612040032"></script>
 </body>
 </html>

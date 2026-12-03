@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="ko" href="https://ubakuvilla.com/kr/room">
 <link rel="alternate" hreflang="zh-Hant" href="https://ubakuvilla.com/zh-tw/room">
 <link rel="alternate" hreflang="x-default" href="https://ubakuvilla.com/room">
-<script src="/assets/js/lang.js?v=202612032316"></script>
+<script src="/assets/js/lang.js?v=202612040032"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UBAKU Villa 宇莫別荘">
 <meta property="og:title" content="비에이 독채 별장의 객실 · 최대 10명 | UBAKU Villa 宇莫別荘 | 홋카이도 비에이의 독채 숙소">
@@ -28,8 +28,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Murecho:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300&family=Noto+Sans+TC:wght@300&text=%ED%95%9C%EA%B5%AD%EC%96%B4%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css?v=202612032316">
-<link rel="stylesheet" href="/assets/css/v3.css?v=202612032316">
+<link rel="stylesheet" href="/assets/css/style.css?v=202612040032">
+<link rel="stylesheet" href="/assets/css/v3.css?v=202612040032">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UBAKU Villa 宇莫別荘", "item": "https://ubakuvilla.com/kr/"}, {"@type": "ListItem", "position": 2, "name": "비에이 독채 별장의 객실 · 최대 10명", "item": "https://ubakuvilla.com/kr/room"}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6L93L95KH4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var p={};try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('ubaku-me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('ubaku-me');if(localStorage.getItem('ubaku-me'))p.traffic_type='internal';var r=sessionStorage.getItem('ubaku-ref');if(r){sessionStorage.removeItem('ubaku-ref');p.page_referrer=r;}}catch(e){}gtag('config','G-6L93L95KH4',p);})();</script>
@@ -252,7 +252,45 @@
   <div class="wrap" data-tabs>
     <div class="rm-title reveal"><span class="block-ja">배치도·평면도</span><h2 class="block-title">Layout</h2></div>
     <div class="rm-tabs" role="tablist"><button type="button" role="tab" aria-selected="true">평면도</button><button type="button" role="tab" aria-selected="false">배치도</button></div>
-    <figure class="rm-plan is-on"><a href="/assets/img/room-floorplan.webp" target="_blank" rel="noopener"><img src="/assets/img/room-floorplan.webp" alt="평면도: 1층에 거실, 다이닝, 주방, 침실 2실, 세면실, 욕실, 2층에 침실 1실과 다목적 공간" loading="lazy"></a></figure>
+    <div class="rm-plan is-on fp">
+      <p class="fp-hint">방을 누르면 사진이 크게 열립니다.</p>
+      <div class="fp-map">
+        <img src="/assets/img/room-floorplan.webp" alt="평면도: 1층에 거실, 다이닝, 주방, 침실 2실, 세면실, 욕실, 2층에 침실 1실과 다목적 공간" width="3262" height="1650" loading="lazy">
+        <button type="button" class="fp-hot" data-i="0" style="left:27.6%;top:17.8%;width:14.9%;height:28.7%"><i style="--x:17.4%;--y:61%"></i></button>
+        <button type="button" class="fp-hot" data-i="1" style="left:27.6%;top:46.5%;width:14.9%;height:27.2%"><i style="--x:87.2%;--y:35.7%"></i></button>
+        <button type="button" class="fp-hot" data-i="2" style="left:42.7%;top:47.4%;width:11.3%;height:29.6%"><i style="--x:22.1%;--y:11.5%"></i></button>
+        <button type="button" class="fp-hot" data-i="3" style="left:42.7%;top:17.6%;width:11.3%;height:29.4%"><i style="--x:15.9%;--y:82%"></i></button>
+        <button type="button" class="fp-hot" data-i="4" style="left:4.6%;top:18.3%;width:14.9%;height:28.8%"><i style="--x:89.9%;--y:90.3%"></i></button>
+        <button type="button" class="fp-hot" data-i="5" style="left:4.8%;top:47.9%;width:14.7%;height:29.2%"><i style="--x:88%;--y:12%"></i></button>
+        <button type="button" class="fp-hot" data-i="6" style="left:83%;top:25.9%;width:13%;height:36.9%"><i style="--x:12.3%;--y:68%"></i></button>
+        <button type="button" class="fp-hot" data-i="7" style="left:63.9%;top:33.4%;width:11.2%;height:29.4%"><i style="--x:88%;--y:12%"></i></button>
+        <div class="fp-veil" hidden></div>
+        <div class="fp-pop" hidden role="dialog" aria-label="방 사진">
+          <figure class="fp-photo"><img src="/assets/img/story-living.webp" alt="" width="1600" height="1067">
+            <button type="button" class="fp-nav prev" aria-label="이전 방"></button><button type="button" class="fp-nav next" aria-label="다음 방"></button>
+          </figure>
+          <div class="fp-cap"><p class="fp-name"></p><p class="fp-beds"></p><p class="fp-desc"></p></div>
+          <button type="button" class="fp-close" aria-label="닫기"></button>
+        </div>
+      </div>
+            <div class="fp-chips">
+        <span class="fl">1F</span>
+        <button type="button" data-i="0">거실</button><button type="button" data-i="1">다이닝</button><button type="button" data-i="2">주방</button><button type="button" data-i="3">세면실·욕실</button><button type="button" data-i="4">침실 A</button><button type="button" data-i="5">침실 B</button>
+        <span class="fl">2F</span>
+        <button type="button" data-i="6">침실 C</button><button type="button" data-i="7">다목적 공간</button>
+      </div>
+            <ul class="fp-data" hidden>
+        <li data-f="1F"><img data-src="/assets/img/story-living.webp" alt="100인치 스크린이 있는 거실"><b>거실</b><em>Living Room</em><span class="bd"></span><span class="ds">100인치 스크린이 있는 거실입니다. 큰 창으로 빛이 들어와 낮에는 편히 쉬는 라운지가 되고 밤에는 영화관이 됩니다.</span></li>
+        <li data-f="1F"><img data-src="/assets/img/room-dining.webp" alt="펜던트 조명이 있는 다이닝"><b>다이닝</b><em>Dining Room</em><span class="bd"></span><span class="ds">큰 다이닝 테이블에 둘러앉아 다 함께 식사할 수 있습니다. 주방 바로 옆입니다.</span></li>
+        <li data-f="1F"><img data-src="/assets/img/room-kitchen-1.webp" alt="창이 큰 주방"><b>주방</b><em>Kitchen</em><span class="bd"></span><span class="ds">가스레인지, 오븐, 밥솥, 조리 도구, 식기가 갖춰져 있습니다(조미료는 준비되어 있지 않습니다).</span></li>
+        <li data-f="1F"><img data-src="/assets/img/room-washroom.webp" alt="나란히 놓인 세면대 2개"><b>세면실·욕실</b><em>Bath &amp; Washroom</em><span class="bd"></span><span class="ds">세면대가 2개 있고 세탁기도 이곳에 있습니다. 욕실에는 샤워기와 욕조, 욕실 건조기가 있습니다.</span></li>
+        <li data-f="1F"><img data-src="/assets/img/room-bed-3.webp" alt="침대 2개가 나란한 침실"><b>침실 A</b><em>Bedroom A</em><span class="bd">더블 침대 2개 / 4명</span><span class="ds">더블 침대 2개가 나란히 놓인 가장 넓은 침실입니다.</span></li>
+        <li data-f="1F"><img data-src="/assets/img/room-bed-2.webp" alt="침실"><b>침실 B</b><em>Bedroom B</em><span class="bd">퀸 침대 1개 / 2명</span><span class="ds">카펫과 간접 조명으로 차분한 분위기의 침실입니다.</span></li>
+        <li data-f="2F"><img data-src="/assets/img/room-bed-1.webp" alt="창이 있는 침실"><b>침실 C</b><em>Bedroom C</em><span class="bd">퀸 침대 1개 / 2명</span><span class="ds">2층 침실입니다. 워크인 클로젯이 있습니다.</span></li>
+        <li data-f="2F"><img data-src="/assets/img/room-flex.webp" alt="작업 공간으로도 쓸 수 있는 다목적 공간"><b>다목적 공간</b><em>Flexible Space</em><span class="bd">싱글 요 2세트 / 2명</span><span class="ds">업무 공간이나 요가 공간으로 쓰기 좋습니다. 인원이 많을 때는 침실로도 쓸 수 있습니다.</span></li>
+      </ul>
+      <p class="fp-big"><a class="u-link" href="/assets/img/room-floorplan.webp" target="_blank" rel="noopener">평면도 크게 보기</a></p>
+    </div>
     <figure class="rm-plan"><a href="/assets/img/room-layout.webp" target="_blank" rel="noopener"><img src="/assets/img/room-layout.webp" alt="배치도: 도로 쪽 입구로 차를 몰고 들어와 건물 옆에 주차할 수 있습니다" loading="lazy"></a></figure>
   </div>
 </section>
@@ -320,7 +358,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=202612032316"></script>
-<script src="/assets/js/v3.js?v=202612032316"></script>
+<script src="/assets/js/main.js?v=202612040032"></script>
+<script src="/assets/js/v3.js?v=202612040032"></script>
 </body>
 </html>
