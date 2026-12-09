@@ -658,3 +658,12 @@ html[lang="ko"] .t-seg{word-break:keep-all;overflow-wrap:anywhere}
   .fp-cap{padding:12px 16px 14px}
   .fp-big{text-align:left}
 }
+
+/* 記事の途中の宿の案内（2026-12-09・022 から。広告の帯にせず、淡い地色＋上に細い真鍮の線） */
+.prose .stay-note{margin:2.4em 0 2.2em;padding:clamp(24px,3.2vw,32px) 0 4px;border-top:1px solid var(--gold)}
+.prose .stay-note .stay-note-h{position:relative;margin:0 0 12px;padding-left:13px;font-family:'Murecho','Noto Sans JP',sans-serif;font-weight:500;font-size:16px;line-height:1.5;letter-spacing:.08em;color:var(--green);text-align:left}
+html[lang="en"] .prose .stay-note .stay-note-h{font-family:'Jost','Noto Sans JP',sans-serif;letter-spacing:.04em}
+.prose .stay-note .stay-note-h::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:2px;background:var(--gold)}
+.prose .stay-note p{margin-bottom:0}
+.prose .stay-note .stay-note-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;text-align:left}
+.prose .stay-note .line-btn{flex:1 1 220px;min-width:0;text-decoration:none;word-break:keep-all}
