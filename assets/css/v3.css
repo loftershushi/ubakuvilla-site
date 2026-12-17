@@ -678,3 +678,6 @@ html[lang="en"] .prose .quick-facts .quick-facts-h{font-family:'Jost','Noto Sans
 .prose .quick-facts dt{font-weight:500;color:var(--green)}
 .prose .quick-facts dd{margin:0;text-align:left}
 .prose .quick-facts .quick-facts-note{margin:10px 0 0;font-size:12px;line-height:1.7;color:var(--sub);text-align:left}
+
+/* ページ見出しの下の文字のリンク（2026-12-17・繁体字の Explore から） */
+.page-head .page-head-links{grid-column:-2/-1;display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 0;color:var(--green)}
