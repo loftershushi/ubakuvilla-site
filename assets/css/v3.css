@@ -667,3 +667,14 @@ html[lang="en"] .prose .stay-note .stay-note-h{font-family:'Jost','Noto Sans JP'
 .prose .stay-note p{margin-bottom:0}
 .prose .stay-note .stay-note-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;text-align:left}
 .prose .stay-note .line-btn{flex:1 1 220px;min-width:0;text-decoration:none;word-break:keep-all}
+
+/* 記事の上の「早わかり」（2026-12-17・022 から。宿の案内と同じ細い真鍮の線。項目と中身の2列で、スマホでも横に動かない） */
+.prose .quick-facts{margin:2em 0 2.4em;padding:clamp(20px,2.8vw,28px) 0 0;border-top:1px solid var(--gold)}
+.prose .quick-facts .quick-facts-h{position:relative;margin:0 0 10px;padding-left:13px;font-family:'Murecho','Noto Sans JP',sans-serif;font-weight:500;font-size:16px;line-height:1.5;letter-spacing:.08em;color:var(--green);text-align:left}
+html[lang="en"] .prose .quick-facts .quick-facts-h{font-family:'Jost','Noto Sans JP',sans-serif;letter-spacing:.04em}
+.prose .quick-facts .quick-facts-h::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:2px;background:var(--gold)}
+.prose .quick-facts dl{margin:0}
+.prose .quick-facts dl>div{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.7}
+.prose .quick-facts dt{font-weight:500;color:var(--green)}
+.prose .quick-facts dd{margin:0;text-align:left}
+.prose .quick-facts .quick-facts-note{margin:10px 0 0;font-size:12px;line-height:1.7;color:var(--sub);text-align:left}
