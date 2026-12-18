@@ -681,3 +681,42 @@ html[lang="en"] .prose .quick-facts .quick-facts-h{font-family:'Jost','Noto Sans
 
 /* ページ見出しの下の文字のリンク（2026-12-17・繁体字の Explore から） */
 .page-head .page-head-links{grid-column:-2/-1;display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 0;color:var(--green)}
+
+/* ===== ゲストの声（VOICES）2026-12-18 見本4回目：淡い地色に場面が浮かぶ声のカード3枚（写真なし・パソコンは横1段） ===== */
+.v3-voices{background:var(--paper);padding:clamp(56px,6vw,88px) 0}
+.v3-voices .v3-head{margin-bottom:clamp(24px,3vw,36px)}
+.vc-card::before{content:"\201C";display:block;font-family:'Bodoni Moda',Georgia,serif;font-size:40px;line-height:.6;height:16px;color:var(--gold)}   /* 真鍮の引用符 */
+/* カード：白い面・ふわっと浮く（ubaku.jp と同じ 8px） */
+.vc-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,24px)}
+.vc-card{display:flex;flex-direction:column;background:var(--white);padding:clamp(20px,2vw,28px) clamp(20px,2.2vw,30px);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.vc-card:hover{transform:translateY(-8px);box-shadow:0 16px 32px rgba(20,30,26,.08)}
+.vc-card blockquote{margin:8px 0 14px;flex:1}
+.vc-card blockquote p{margin:0;font-family:var(--f-mincho);font-size:14.5px;line-height:1.9;letter-spacing:.06em;color:var(--ink);text-align:justify}
+.vc-who{margin:0;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:12px;line-height:1.6;letter-spacing:.06em;color:var(--sub)}
+.vc-who .ch{font-family:var(--f-en);color:var(--ink)}
+.vc-who .lg{font-size:11px}
+@media (max-width:960px){.vc-grid{grid-template-columns:1fr}}   /* 3枚なので、狭い画面は縦に1列 */
+@media (max-width:760px){
+  .vc-grid{grid-template-columns:1fr}
+}
+/* 小さな声：短い言葉を札のように並べる（たくさん声があることを見せる。折り返して並ぶので横スライドなし） */
+.vc-more-lead{margin:clamp(28px,3vw,40px) 0 14px;font-size:12px;letter-spacing:.1em;color:var(--sub)}
+.vc-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px 14px}
+.vc-chips li{font-family:var(--f-mincho);font-size:13px;line-height:1.6;letter-spacing:.05em;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:999px;padding:6px 16px}
+.vc-chips li::before{content:"「";color:var(--gold-ink)}
+.vc-chips li::after{content:"」";color:var(--gold-ink)}
+@media (max-width:760px){.vc-chips{gap:9px 8px}.vc-chips li{font-size:12px;line-height:1.7;letter-spacing:.02em;padding:5px 12px;border-radius:14px}}   /* スマホ：2行に折れても形が崩れないよう角を小さく */
+/* 小さな声の札の動き（2026-12-18 mashuさん「少しアニメーション」）：
+   ①画面に入ったら左から順に、少し下からふわっと出る ②マウスを乗せると少し浮いて縁が真鍮色に */
+.vc-chips.reveal{opacity:1;transform:none}
+.vc-chips li{opacity:0;transform:translateY(10px) scale(.96);transition:opacity .7s ease calc(var(--i,0) * 70ms),transform .7s var(--ease) calc(var(--i,0) * 70ms),border-color .35s ease,box-shadow .35s ease}
+.vc-chips.is-visible li{opacity:1;transform:none}
+.vc-chips.is-visible li:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 6px 14px rgba(20,30,26,.07);transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.vc-chips li{opacity:1;transform:none;transition:none}}
+/* 訳の注釈（言語名は書かない・札の並びの右下に1つ。2026-12-18 mashuさん） */
+.vc-note{margin:14px 0 0;text-align:right;font-size:11px;letter-spacing:.04em;color:var(--sub)}
+/* 小さな声の札のかっこ：日本語・繁体字は「」、英語・韓国語は “ ” */
+html[lang="en"] .vc-chips li::before,html[lang="ko"] .vc-chips li::before{content:"\201C"}
+html[lang="en"] .vc-chips li::after,html[lang="ko"] .vc-chips li::after{content:"\201D"}
+html[lang="en"] .vc-card blockquote p,html[lang="ko"] .vc-card blockquote p{text-align:left}
+html[lang="en"] .vc-card blockquote p{letter-spacing:.02em;line-height:1.75}
