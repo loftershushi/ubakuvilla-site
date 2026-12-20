@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reserve ご予約｜UBAKU Villa 宇莫別荘｜北海道美瑛の一棟貸し別荘・貸切宿</title>
-<meta name="description" content="北海道美瑛の一棟貸し宿 UBAKU Villa 宇莫別荘のご予約。公式サイトからのご予約が最もお得です。1日1組限定、1〜10名で一棟まるごと貸切、セルフチェックインでご利用いただけます。">
+<meta name="description" content="北海道美瑛の一棟貸し宿 UBAKU Villa 宇莫別荘のご予約。空いている日をカレンダーで選び、料金をご確認いただけます。公式サイトからのご予約が最もお得です。1日1組限定、1〜10名で一棟まるごと貸切。">
 <link rel="canonical" href="https://ubakuvilla.com/reserve">
 <link rel="alternate" hreflang="ja" href="https://ubakuvilla.com/reserve">
 <link rel="alternate" hreflang="en" href="https://ubakuvilla.com/en/reserve">
 <link rel="alternate" hreflang="ko" href="https://ubakuvilla.com/kr/reserve">
 <link rel="alternate" hreflang="zh-Hant" href="https://ubakuvilla.com/zh-tw/reserve">
 <link rel="alternate" hreflang="x-default" href="https://ubakuvilla.com/reserve">
-<script src="/assets/js/lang.js?v=202612171311"></script>
+<script src="/assets/js/lang.js?v=202612201708"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UBAKU Villa 宇莫別荘">
 <meta property="og:title" content="Reserve ご予約｜UBAKU Villa 宇莫別荘｜北海道美瑛の一棟貸し別荘・貸切宿">
-<meta property="og:description" content="北海道美瑛の一棟貸し宿 UBAKU Villa 宇莫別荘のご予約。公式サイトからのご予約が最もお得です。1日1組限定、1〜10名で一棟まるごと貸切、セルフチェックインでご利用いただけます。">
+<meta property="og:description" content="北海道美瑛の一棟貸し宿 UBAKU Villa 宇莫別荘のご予約。空いている日をカレンダーで選び、料金をご確認いただけます。公式サイトからのご予約が最もお得です。1日1組限定、1〜10名で一棟まるごと貸切。">
 <meta property="og:url" content="https://ubakuvilla.com/reserve">
 <meta property="og:image" content="https://ubakuvilla.com/assets/img/ogp.jpg?v=20261128">
 <meta property="og:locale" content="ja_JP">
@@ -28,13 +28,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Murecho:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300&family=Noto+Sans+TC:wght@300&text=%ED%95%9C%EA%B5%AD%EC%96%B4%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css?v=202612171311">
-<link rel="stylesheet" href="/assets/css/v3.css?v=202612171311">
+<link rel="stylesheet" href="/assets/css/style.css?v=202612201708">
+<link rel="stylesheet" href="/assets/css/v3.css?v=202612201708">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UBAKU Villa 宇莫別荘", "item": "https://ubakuvilla.com/"}, {"@type": "ListItem", "position": 2, "name": "Reserve ご予約", "item": "https://ubakuvilla.com/reserve"}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6L93L95KH4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var p={};try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('ubaku-me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('ubaku-me');if(localStorage.getItem('ubaku-me'))p.traffic_type='internal';var r=sessionStorage.getItem('ubaku-ref');if(r){sessionStorage.removeItem('ubaku-ref');p.page_referrer=r;}}catch(e){}gtag('config','G-6L93L95KH4',p);})();</script>
 </head>
-<body class="no-hero v3">
+<body class="no-hero v3 rv">
 <a class="sr-only" href="#main">本文へ移動</a>
 <header class="site-header">
   <a class="logo" href="/" aria-label="UBAKU Villa 宇莫別荘 トップへ">
@@ -92,6 +92,111 @@
 </div>
 
 <main id="main">
+<style>
+/* 上の帯を低くして、開いてすぐ日程の欄が見えるようにする */
+body.rv.no-hero .page-head,body.rv .page-head{padding-top:clamp(92px,9vw,120px);padding-bottom:clamp(28px,3vw,44px);min-height:0}
+.rv-fields.rv-guests{grid-template-columns:1fr 1fr}
+body.rv .doc{padding-top:clamp(24px,3.4vw,48px)}
+/* 日程の欄：パソコンは写真と左右に並べる。スマホは欄が先、写真は下 */
+.rv-top{scroll-margin-top:100px;display:grid;grid-template-columns:1.15fr 1fr;background:#fff}
+.rv-cal{padding:clamp(22px,3.4vw,48px);border-right:1px solid var(--line)}
+.rv-mhead{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.rv-mhead p{margin:0;font-size:17px;color:var(--green);font-weight:500}
+.rv-mhead button{width:48px;height:48px;border:0;background:none;color:var(--green);font-size:28px;line-height:1;cursor:pointer}
+.rv-mhead button:disabled{opacity:.25;cursor:default}
+.rv-week,.rv-days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.rv-week span{font-size:12px;color:var(--sub);padding:6px 0}
+.rv-days{row-gap:4px}
+.rv-days button{position:relative;height:48px;padding:0;border:0;background:none;font-family:var(--f-en);font-size:17px;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.rv-days button>span{position:relative}
+.rv-days button:disabled{color:#b4b8b1;text-decoration:line-through;font-weight:300;cursor:default}
+.rv-days{--sl:14px;--free:#d5e5f0;}   /* --sl＝斜めの幅（大きいほど寝る）、--free＝空き */
+.rv-days button.free::before{content:"";position:absolute;inset:4px 0;background:var(--free)}
+.rv-days button.free:not(.e)::before{right:-1px}   /* となりの日との間に細い線を出さない */
+.rv-days button.free.s::before{clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}
+.rv-days button.free.e::before{clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
+.rv-days button.free.s.e::before{clip-path:polygon(var(--sl) 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
+.rv-days button.mid::before{background:var(--green)}   /* IN から OUT まで全部同じ色 */
+.rv-days button.mid{color:#fff}
+.rv-days button.a::before{background:var(--green)}
+.rv-days button.a{color:#fff}
+/* 選んだ日程は IN から OUT まで1本につなげる（j＝OUT の前の夜。右端をまっすぐにして OUT にくっつける） */
+.rv-days button.free.e.j::before{right:-1px;clip-path:none}
+.rv-days button.free.s.e.j::before{clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}
+.rv-days button.b::before{content:"";position:absolute;inset:4px 0;background:var(--green);clip-path:none}
+.rv-days button.b.e::before{clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
+.rv-days button.b{color:#fff}
+/* チェックアウトに選べる満室の日：空きの斜めの端にくっつけた点線の枠 */
+.rv-days button.out::before{content:"";position:absolute;inset:4px 7px 4px -7px;border:1px dashed #6f93aa;background:#fff;transform:skewX(-19deg)}
+.rv-days button.a>span,.rv-days button.b>span{top:-5px}
+.rv-days button.a::after,.rv-days button.b::after{content:"IN";position:absolute;left:0;right:0;bottom:8px;font-size:10px;line-height:1;letter-spacing:.06em}
+.rv-days button.b::after{content:"OUT"}
+/* 1泊でも予約できる日の小さな印 */
+.rv-days button.one:not(.a):not(.b):not(.mid)>span{top:-6px}
+.rv-days button.one:not(.a):not(.b):not(.mid)::after{content:attr(data-one);position:absolute;left:-8px;right:0;bottom:8px;letter-spacing:-.03em;font-family:var(--f-body);font-size:10px;line-height:1;color:var(--green);font-weight:500;white-space:nowrap}
+.rv-days button.b.e::after{left:-6px}
+@media (hover:hover){.rv-days button.free:not(.a):not(.b):not(.mid):hover::before{background:rgba(185,151,91,.35)}}
+.rv-days button:focus-visible,.rv-mhead button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.rv-key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0;font-size:13px;line-height:1.7;color:var(--sub)}
+.rv-key span{white-space:nowrap}
+.rv-key i{display:inline-block;width:34px;height:14px;margin:0 10px 0 3px;background:#d5e5f0;vertical-align:-2px;transform:skewX(-19deg)}
+.rv-key b{margin-right:8px;color:var(--green);font-weight:500}
+.rv-note,.rv-sum{text-align:left!important}
+.rv-note{margin:10px 0 0;font-size:13px;line-height:1.8;color:var(--sub)}
+.rv-note:empty{display:none}
+.rv-keep{display:block;color:var(--ink)}
+.rv-form{align-self:center}
+.rv-guests[hidden]{display:none}
+.rv-form{padding:clamp(22px,3.4vw,48px)}
+.rv-cal h2{font-family:var(--f-mincho);font-weight:500;font-size:clamp(19px,1.8vw,23px);letter-spacing:.06em;color:var(--green);margin:0}
+.rv-cal .best{margin:8px 0 0;font-size:13px;color:var(--gold-ink)}
+.rv-fields{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-top:22px}
+.rv-fields label{display:block;font-size:13px;color:var(--green);font-weight:500}
+.rv-box{position:relative;display:block;margin-top:6px}
+/* 文字は16px以上（iPhone は16px未満だと押したときに画面が拡大する） */
+.rv-box input,.rv-box select{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;height:56px;margin:0;padding:0 14px;border:1px solid #9fa99f;border-radius:0;background:#fff;color:var(--ink);font-family:inherit;font-size:17px;line-height:54px;text-align:left;cursor:pointer}
+.rv-box input::-webkit-date-and-time-value{text-align:left}
+.rv-box input.is-empty:not(:focus){color:transparent}
+.rv-box input.is-empty:not(:focus)::-webkit-datetime-edit{opacity:0}
+.rv-ph{position:absolute;left:15px;top:0;line-height:56px;font-size:17px;color:#6b736b;pointer-events:none;font-weight:300}
+.rv-box input:focus + .rv-ph,.rv-box input:not(.is-empty) + .rv-ph{display:none}
+.rv-box.sel::after{content:"";position:absolute;right:16px;top:22px;width:8px;height:8px;border-right:1px solid var(--green);border-bottom:1px solid var(--green);transform:rotate(45deg);pointer-events:none}
+.rv-box :focus-visible,.rv-go:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rv-sum{min-height:1.8em;margin:0;font-size:17px;line-height:1.7;color:var(--ink)}
+.rv-sum.err{color:#a03c2a}
+.rv-go{display:flex;align-items:center;justify-content:center;gap:14px;box-sizing:border-box;width:100%;min-height:64px;margin-top:16px;padding:12px 16px;background:var(--green);color:#fff;font-size:17px;font-weight:500;letter-spacing:.08em;text-align:center;line-height:1.5;transition:background .3s}
+.rv-go:hover{background:#1F372F;color:#fff}
+.rv-go::after{content:"→";font-weight:300}
+.rv-terms{margin:14px 0 0;font-size:13px;line-height:1.9;color:var(--sub)}
+.rv-terms b{font-weight:500;color:var(--ink)}
+.rv-skip{margin:10px 0 0;font-size:13px}
+.rv-skip a{display:inline-block;padding:8px 0;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.rv-body{margin-top:clamp(32px,4vw,56px)}
+.rv-body .rv-go{max-width:420px;margin:8px auto 0}
+/* スマホ：読んでいる間、画面の下に出しておくボタン */
+.rv-bar{display:none}
+@media (max-width:767px){
+  .rv-top{display:block}
+  .rv-cal{padding:22px 14px 8px;border-right:0}
+  .rv-cal h2,.rv-cal .best,.rv-key,#rv-cal-plain{padding-left:8px;padding-right:8px}
+  .rv-form{padding-top:12px}
+  .rv-body .rv-go{max-width:none}
+  .rv-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(246,247,242,.96);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .35s,visibility .35s}
+  .rv-bar.on{transform:none;visibility:visible}
+  .rv-bar .rv-go{margin:0;min-height:56px;font-size:16px}
+  body.rv-bar-on .v3-top{bottom:calc(92px + env(safe-area-inset-bottom))!important}
+}
+/* このページでは右下の予約の丸いボタンを出さない（今の予約ページと同じ） */
+body.rv .v3-fab{display:none}
+/* 指で押す端末：空のまま押しても「日付を選ぶ」を消さない */
+@media (hover:none){.rv-box input.is-empty:focus{color:transparent}.rv-box input.is-empty:focus + .rv-ph{display:block}}
+/* 箇条書きの「－」は文から離して置く（両端そろえで、iPhone だけ「－」の後ろが広がるのを防ぐ） */
+body.rv .before-book li{text-indent:0}
+body.rv .before-book ul li{position:relative}
+body.rv .before-book ul li::before{content:"－";position:absolute;left:0}
+@media (prefers-reduced-motion:reduce){.rv-bar{transition:none}}
+</style>
+
 <section class="page-head">
   <div class="wrap">
     <h1 class="en-title">RESERVE</h1>
@@ -100,48 +205,70 @@
 </section>
 
 <section class="doc">
-  <div class="wrap narrow">
-    <div class="reveal">
-      <!-- いちばん伝えたい一文。線で挟んで、静かに目立たせる -->
-      <div class="rs-best"><p class="ja">公式サイトからのご予約が最もお得です。</p><p class="en" lang="en">Book direct for the best r<span class="nb">ate.</span></p></div>
-      <p>UBAKU Villa 宇莫別荘は、1日1組限定、1〜10名で一棟まるごと貸し切れる北海道美瑛の一棟貸し宿。空室状況とご料金は、下のボタンからご確認く<span class="nb">ださい。</span></p>
+  <div class="wrap">
+    <div class="rv-top" id="dates">
+      <!-- 左：空き状況のカレンダー（読めないときは、日付と泊数の欄に替わる） -->
+      <div class="rv-cal">
+        <h2 id="rv-h">日程を選ぶ</h2>
+        <p class="best">公式サイトからのご予約が最もお得です。</p>
+        <div id="rv-cal-live" hidden>
+          <div class="rv-mhead"><button type="button" id="rv-prev" aria-label="前の月">‹</button><p id="rv-month" aria-live="polite"></p><button type="button" id="rv-next" aria-label="次の月">›</button></div>
+          <div class="rv-week" aria-hidden="true"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
+          <div class="rv-days" id="rv-days"></div>
+          <p class="rv-key"><span><i></i>空いている日（ご予約は2泊から）</span><span id="rv-one" hidden><b>1泊OK</b>1泊でもご予約いただける日</span></p>
+        </div>
+        <div id="rv-cal-plain">
+          <div class="rv-fields">
+            <label>チェックイン<span class="rv-box"><input type="date" id="rv-in" class="is-empty"><span class="rv-ph" aria-hidden="true">日付を選ぶ</span></span></label>
+            <label>泊数<span class="rv-box sel"><select id="rv-nights"></select></span></label>
+          </div>
+        </div>
+      </div>
+      <!-- 右：人数とボタン -->
+      <div class="rv-form">
+        <p class="rv-sum" id="rv-sum" aria-live="polite">チェックイン日を選んでください。</p>
+        <div class="rv-fields rv-guests" id="rv-guests" hidden>
+          <label>大人<span class="rv-box sel"><select id="rv-ad"></select></span></label>
+          <label>子ども（6〜12歳）<span class="rv-box sel"><select id="rv-ch"></select></span></label>
+        </div>
+        <p class="rv-note" id="rv-kid" hidden>5歳以下のお子さまは添い寝で2名まで無料です。<wbr>予約画面の<span class="nb">「幼児」で</span><span class="nb">お選びください。</span></p>
+        <p class="rv-note" id="rv-note"></p>
+        <a class="rv-go" data-go href="https://ubakuvilla.airhost.co/ja/houses/773158" target="_blank" rel="noopener">日程を選んで料金を見る</a>
+        <p class="rv-terms"><b>2泊から（1泊OKの日もあります）</b><br><b>1〜10名・一棟まるごと貸切</b><br><b>ご予約後のキャンセル・返金はできません。</b></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap narrow rv-body">
+    <div class="before-book book-steps reveal">
+      <h2>予約画面での進み方（約3分）</h2>
+      <ol>
+        <li><span class="st">合計金額を見て緑のボタンを押す</span>
+          <p>人数は予約画面でも直せます。<span class="nb">「¥0」</span>と出ているときは<span class="nb">「カートに追加」</span>を押してください。</p></li>
+        <li><span class="st">お名前・メールアドレス・電話番号を入れる</span>
+          <p>予約確認のメールが届かないため、iCloud・ソフトバンク・au・ドコモのアドレスは使えません。Gmail などをお使いく<span class="nb">ださい。</span></p></li>
+        <li><span class="st">カードで支払う</span>
+          <ul>
+            <li>「予約者住所」の欄は、空欄のままで進めます。下にスクロールしてカード<span class="nb">の欄へ。</span></li>
+            <li>お使いいただけるカード：<br class="br-sp"><span class="nb">Visa・JCB・Mastercard・AMEX</span></li>
+            <li>ご請求は今回の宿泊代金だけです。画面に出る「今後の支払い」の文は、決済会社（Stripe）の決まった案内<span class="nb">です。</span></li>
+          </ul></li>
+      </ol>
+      <p class="steps-help">迷ったときは、<a class="u-link" style="color:var(--green)" href="/contact">お問い合わせ</a>から<span class="nb">お気軽にどうぞ。</span></p>
     </div>
 
     <div class="before-book reveal">
       <h2>ご予約の前に｜BEFORE YOU BOOK</h2>
       <ul>
-        <li>ご予約は<strong>2泊から</strong>です（1泊のご予約はお受けしておりません）。</li>
         <li>公共交通機関がないため、レンタカー必須です。</li>
         <li>チェックインはスマートロックによるセルフチェックインです。</li>
-        <li>お食事は含まれません。キッチン・調理器具・食器類をご利用いただけます。</li>
+        <li>お食事は含まれません。キッチン・調理器具・食器類をご利用<span class="nb">いただけます。</span></li>
       </ul>
     </div>
 
-    <!-- ご予約の流れ（3ステップ）。予約ボタンのすぐ上に置く（2026-12-03） -->
-    <div class="before-book book-steps reveal">
-      <h2>ご予約の流れ（3ステップ・約3分）</h2>
-      <ol>
-        <li><span class="st">日付と人数を選ぶ</span></li>
-        <li><span class="st">お名前・メールアドレス・電話番号を入れる</span>
-          <p>予約確認のメールが届かないため、iCloud・ソフトバンク・au・ドコモのアドレスは使えません。Gmail などをお使いく<span class="nb">ださい。</span></p></li>
-        <li><span class="st">お支払い</span>
-          <ul>
-            <li>「予約者住所」の欄は、空欄のままで進めます。下にスクロールしてカード<span class="nb">の欄へ。</span></li>
-            <li>お支払いはクレジットカードです<br class="br-sp">（Visa・JCB・Mastercard・AMEX）。</li>
-            <li>ご請求は今回の宿泊代金だけです。画面に出る「今後の支払い」の文は、決済会社（Stripe）の決まった案内<span class="nb">です。</span></li>
-            <li>お得な料金のため、ご予約後のキャンセル・返金はでき<span class="nb">ません。</span></li>
-          </ul></li>
-      </ol>
-      <p class="steps-help">迷ったときは、<a class="u-link" style="color:var(--green)" href="/contact">お問い合わせ</a>からお気軽にどうぞ。</p>
-    </div>
+    <a class="rv-go" id="rv-end" data-go href="https://ubakuvilla.airhost.co/ja/houses/773158" target="_blank" rel="noopener">日程を選んで料金を見る</a>
 
-    <a class="book zoom reveal" href="https://ubakuvilla.airhost.co/ja/houses/773158" target="_blank" rel="noopener">
-      <img src="/assets/img/reserve-hero.webp" alt="窓辺のダイニングチェア" width="1280" height="670">
-      <span class="btn">空室状況・料金を見る<small>BOOK NOW</small></span>
-    </a>
-    <p class="small-note reveal">ご予約はAirHost（予約システム）の画面で承ります。クレジットカードでのお支払いに対応して<span class="nb">います。</span></p>
-
-    <div class="before-book reveal">
+    <div class="before-book reveal" style="margin-top:clamp(40px, 5vw, 64px)">
       <h2>長期滞在をお考えの方｜LONG STAY</h2>
       <p>1週間以上のご滞在は、期間に応じた割引がございます。ご希望の日程を<a class="u-link" style="color:var(--green)" href="/contact">お問い合わせ</a>からお知らせください。個別に料金をご案内いた<span class="nb">します。</span></p>
     </div>
@@ -157,6 +284,190 @@
     </div>
   </div>
 </section>
+<div class="rv-bar" id="rv-bar"><a class="rv-go" data-go href="https://ubakuvilla.airhost.co/ja/houses/773158" target="_blank" rel="noopener">日程を選んで料金を見る</a></div>
+
+<script>
+/* 予約の欄：空き状況のカレンダー → 人数 → 予約画面（AirHost）。名前・メール・カードは扱わない。
+   ・空きを確かめられたとき：人数とカートが入った予約画面を開く
+   ・確かめられないとき：日付だけ渡す（満室の日がカートに入るのを防ぐため room_id は付けない） */
+(function () {
+  /* ここから言葉（ほかの言語は tools/i18n/reserve_v2.py） */
+  var T = {
+    week: '日月火水木金土',
+    month: function (y, m) { return y + '年' + m + '月'; },
+    date: function (m, d, w) { return m + '月' + d + '日（' + w + '）'; },
+    day: function (m, d) { return m + '月' + d + '日'; },
+    nights: function (k) { return k + '泊'; },
+    ppl: function (k) { return k ? k + '名' : 'なし'; },
+    one: '1泊OK',
+    range: function (a, b, k) { return a + '〜' + b + '・' + k + '泊'; },
+    pickIn: 'チェックイン日を選んでください。',
+    pickOut: function (a) { return a + 'から。チェックアウト日を選んでください。'; },
+    inYear: '今日から1年先までの日を選んでください。',
+    oneOk: function (a) { return a + 'は1泊でもご予約いただけます。'; },
+    only: function (a, k) { return a + 'からは、この' + k + '泊だけ空いています。'; },
+    long: '1週間以上は割引があります。先にお問い合わせください。',
+    go0: '日程を選んで料金を見る', go1: 'この日程の料金を見る',
+    go2: function (a, k) { return a + 'から' + k + '泊の料金を見る'; },
+    hLive: '空いている日を選ぶ', hPlain: '日程を選ぶ',
+    gone: 'お選びの日程は、ご予約いただけなくなりました。ほかの日をお選びください。',
+    minOut: function (n, x) { return 'ご予約は' + n + '泊からです。チェックアウトは' + x + '以降でお選びください。'; },
+    tooShort: function (n, x, k) { return 'ご予約は最低' + n + '泊からのため、' + x + 'の' + k + '泊だけではご予約いただけません。'; },
+    noIn: function (n, x) { return 'ご予約は最低' + n + '泊からのため、' + x + 'はチェックインできません。'; },
+    instead: function (y, n) { return y + 'からの' + n + '泊ならご予約いただけます。'; },
+    nb: /\d+月\d+日（.）(から。)?|\d+泊|空いています。|チェックインできません。|ご予約いただけ(ます|ません)。|お選びください。|選んでください。/g,
+    aNo: ' 予約できません', aIn: ' チェックイン', aOut: ' チェックアウト', aOne: ' 空き 1泊でも予約できます', aFree: ' 空き', aCan: ' チェックアウトに選べます'
+  };
+  /* 言葉ここまで */
+  var S = { base: 'https://ubakuvilla.airhost.co/ja/houses/773158', room: '793045', min: 2, max: 60, people: 10, cur: 'JPY', kids: 6,   // kids＝予約画面で選べる子どもの上限（7名以上を渡すと、子どもが消えて大人だけの料金になる）
+           
+            api: /^localhost$/.test(location.hostname) ? 'http://localhost:8775/availability' : 'https://ubakuvilla-reserve.ubaku.workers.dev/availability' };   // 空き状況の中継（tools/availability_relay）
+  var FRESH = 90e3, d = document, $ = function (i) { return d.getElementById(i); };
+  var inp = $('rv-in'), nights = $('rv-nights'), ad = $('rv-ad'), ch = $('rv-ch'), sum = $('rv-sum'), note = $('rv-note'), top = $('dates'), bar = $('rv-bar');
+  var gos = [].slice.call(d.querySelectorAll('[data-go]'));
+  var rule = {}, days = null, at = 0, A = '', B = '', view;                       // A＝チェックイン、B＝チェックアウト
+  function iso(t) { return new Date(t).toISOString().slice(0, 10); }
+  function add(s, n) { return iso(Date.parse(s) + n * 864e5); }
+  function gap(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); }
+  function say1(s) { var t = new Date(s); return T.date(t.getUTCMonth() + 1, t.getUTCDate(), T.week[t.getUTCDay()]); }   // 曜日つき
+  function short(s) { var t = new Date(s); return T.day(t.getUTCMonth() + 1, t.getUTCDate()); }
+  function setText(e, s) { if (e.textContent !== s) e.textContent = s; }   // 押している最中に文字を入れかえない（iPhone でボタンが効かなくなる）
+  var today = iso(Date.now() + 9 * 3600e3);
+  view = today.slice(0, 7);
+  for (var n = S.min; n <= 14; n++) nights.add(new Option(T.nights(n), n));
+  inp.min = today; inp.max = add(today, 365);
+  for (n = 1; n <= S.people; n++) ad.add(new Option(T.ppl(n), n, n === 2, n === 2));
+
+  function open(a, b) { for (var x = a; x < b; x = add(x, 1)) if (!days || !days[x]) return false; return true; }
+  function mn(x) { return (rule.mins || {})[x] || rule.min || S.min; }   // その日にチェックインするときの最低泊数・最大泊数（AirHost の設定どおり）
+  function mx(x) { return (rule.maxs || {})[x] || S.max; }
+  function canIn(x) { return open(x, add(x, mn(x))); }
+  function canOut(x) { var k = gap(A, x); return k >= mn(A) && k <= mx(A) && open(A, x); }
+  function has(x) { return x >= today && days && days[x] ? 1 : 0; }
+  function run(x) {                                                    // その夜を含む、続けて空いている期間（a＝最初の夜、b＝最後の夜の翌日）
+    if (!has(x)) return null; var a = x, b = add(x, 1);
+    while (has(add(a, -1))) a = add(a, -1); while (has(b)) b = add(b, 1);
+    return { a: a, b: b };
+  }
+  function kids() {                                                    // 大人と子どもで10名まで
+    var v = +ch.value || 0, m = Math.min(S.kids, S.people - ad.value); ch.length = 0;
+    for (var k = 0; k <= m; k++) ch.add(new Option(T.ppl(k), k));
+    ch.value = Math.min(v, m);
+  }
+  function range() {
+    if (days) return A && B ? { a: A, b: B } : null;
+    var a = inp.value; return !a || a < inp.min || a > inp.max ? null : { a: a, b: add(a, +nights.value) };
+  }
+  function link(r) {
+    if (!r) return S.base;
+    return S.base + '?start_date=' + r.a + '&end_date=' + r.b + '&currency=' + S.cur + (days ? '&room_id=' + S.room + '&adults=' + ad.value + '&children=' + ch.value : '') + '#booking';
+  }
+  function keep(s) { return s.replace(T.nb, '<span class="nb">$&</span>'); }   // 日付や文の終わりの言葉を途中で折り返さない
+  function calendar() {
+    var y = +view.slice(0, 4), m = +view.slice(5), box = $('rv-days'), first = Date.UTC(y, m - 1, 1), len = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    setText($('rv-month'), T.month(y, m));
+    $('rv-prev').disabled = view <= today.slice(0, 7); $('rv-next').disabled = view >= add(today, 364).slice(0, 7);
+    box.textContent = '';
+    for (var k = 1; k <= len; k++) {
+      var x = iso(first + (k - 1) * 864e5), b = d.createElement('button'), t = d.createElement('span'), v = has(x), out = A && !B && x > A && canOut(x);
+      b.type = 'button'; t.textContent = k; b.appendChild(t); b.dataset.day = x; b.dataset.one = T.one;
+      if (k === 1) b.style.gridColumnStart = new Date(first).getUTCDay() + 1;
+      b.disabled = !(v || out || x === B);                             // 満室の日は、チェックアウト日になれるときだけ押せる
+      b.className = (v ? 'free' + (has(add(x, -1)) ? '' : ' s') + (has(add(x, 1)) ? '' : ' e') : '') + (B && x === add(B, -1) ? ' j' : '') + (v && mn(x) === 1 && canIn(x) ? ' one' : '') + (x === A ? ' a' : x === B ? (v ? ' b' : ' b e') : A && B && x > A && x < B ? ' mid' : out && !v ? ' out' : '');
+      b.setAttribute('aria-label', say1(x) + (b.disabled ? T.aNo : x === A ? T.aIn : x === B ? T.aOut : v ? (mn(x) === 1 && canIn(x) ? T.aOne : T.aFree) : T.aCan));
+      box.appendChild(b);
+    }
+  }
+  function draw() {
+    var r = range(), k = r && gap(r.a, r.b), s;
+    inp.classList.toggle('is-empty', !inp.value); sum.classList.remove('err');
+    if (r) s = T.range(say1(r.a), say1(r.b), k);
+    else if (days && A) s = T.pickOut(say1(A));
+    else s = !days && inp.value ? T.inYear : T.pickIn;
+    setText(sum, s);
+    var say = [days && r && k === 1 ? T.oneOk(say1(r.a)) : days && r && k === mn(r.a) && run(r.a).b === r.b ? T.only(say1(r.a), k) : '', k >= 7 ? T.long : ''].join(' ').trim();
+    if (note.textContent !== say) note.innerHTML = keep(say);
+    gos.forEach(function (g, i) {
+      var h = link(r), t = r ? (i ? T.go2(short(r.a), k) : T.go1) : T.go0;
+      if (g.getAttribute('href') !== h) g.setAttribute('href', h);
+      setText(g, t);
+    });
+  }
+  function load() {                                                    // 空き状況を読む。読めなければ日付と泊数の欄にする
+    if (!S.api) return Promise.resolve(false);
+    var c = new AbortController(), w = setTimeout(function () { c.abort(); }, 7000);
+    return fetch(S.api, { signal: c.signal }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok) throw 0; days = j.days; rule = j; at = Date.now(); return true;
+    }).catch(function () {
+      if (days && A && B) { var k = gap(A, B); if (k < S.min || k > 14) nights.add(new Option(T.nights(k), k), k < S.min ? 0 : undefined); inp.value = A; nights.value = k; }   // 選んだ日程を日付の欄へ引き継ぐ
+      days = null; return false;
+    }).then(function (ok) {
+      clearTimeout(w);
+      $('rv-cal-live').hidden = !ok; $('rv-cal-plain').hidden = ok; $('rv-guests').hidden = $('rv-kid').hidden = !ok; setText($('rv-h'), ok ? T.hLive : T.hPlain);
+      $('rv-one').hidden = !ok || !Object.keys(days).some(function (x) { return x >= today && mn(x) === 1 && canIn(x); });
+      if (ok) {
+        if (A && !(B ? canOut(B) : canIn(A))) { A = B = ''; draw(); sum.textContent = T.gone; sum.classList.add('err'); calendar(); return ok; }
+        calendar();
+      }
+      draw(); return ok;
+    });
+  }
+  function back() {                                                    // 日程がまだのとき：選ぶ所へ戻す
+    top.scrollIntoView({ block: 'start', behavior: 'smooth' }); sum.classList.add('err');
+    if (!days) { inp.focus({ preventScroll: true }); try { inp.showPicker(); } catch (e) {} }
+  }
+  $('rv-days').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.disabled) return;
+    var x = b.dataset.day, w = run(x), say = '';
+    if (A && !B && x > A && canOut(x)) B = x;                          // チェックアウト
+    else if (x === A) A = B = '';                                      // もう一度押したら取り消し
+    else if (!w) B = '';                                               // 満室の日に置いたチェックアウトを取り消す
+    else if (A && !B && x > A && gap(A, x) < mn(A)) say = T.minOut(mn(A), say1(add(A, mn(A))));
+    else if (canIn(x)) { A = x; B = ''; }                              // チェックアウトは自動で入れず、お客様に押してもらう
+    else {                                                             // 2泊できない日：最低泊数を先に言う
+      if (!(A && B && x > A && x < B)) A = B = '';                     // 選んだ日程の途中の日なら、その日程は残す
+      var y = add(x, -1); while (y >= w.a && !canIn(y)) y = add(y, -1);   // この日より前で、チェックインできるいちばん近い日
+      say = gap(w.a, w.b) < mn(x) ? T.tooShort(mn(x), say1(x), gap(w.a, w.b))
+        : T.noIn(mn(x), say1(x)) + (A || y < w.a ? '' : T.instead(say1(y), mn(y)));
+    }
+    calendar(); draw();
+    if (say) {                                                         // 選べない理由：日付の途中で折り返さず、画面の外にあれば見える所まで動かす
+      sum.innerHTML = (A && B ? '<span class="rv-keep">' + sum.textContent + '</span>' : '') + keep(say); sum.classList.add('err');
+      var q = sum.getBoundingClientRect(); if (q.bottom > innerHeight - 20) scrollBy({ top: q.bottom - innerHeight + 40, behavior: 'smooth' });
+    }
+    if (B && !say && matchMedia('(max-width:767px)').matches) d.querySelector('.rv-form').scrollIntoView({ block: 'center', behavior: 'smooth' });   // スマホは人数の欄へ進める
+  });
+  function move(n) { var t = new Date(view + '-01'); t.setUTCMonth(t.getUTCMonth() + n); view = iso(t).slice(0, 7); calendar(); }
+  $('rv-prev').onclick = function () { move(-1); }; $('rv-next').onclick = function () { move(1); };
+  gos.forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      if (!range()) { e.preventDefault(); back(); return; }
+      if (!days || Date.now() - at < FRESH) return;                    // 確かめたばかりなら、そのまま開く
+      e.preventDefault(); var w = window.open('', '_blank');           // 先に空の画面を開き、空きを確かめてから進める
+      load().then(function () { var r = range(); if (r) { if (w) { w.opener = null; w.location.replace(link(r)); } else location.href = link(r); } else { if (w) w.close(); top.scrollIntoView({ block: 'start' }); } });
+    });
+  });
+  inp.addEventListener('click', function () { try { inp.showPicker(); } catch (e) {} });
+  [inp, nights].forEach(function (x) { x.addEventListener('change', draw); }); inp.addEventListener('input', draw);
+  ad.addEventListener('change', function () { kids(); draw(); }); ch.addEventListener('change', draw);
+  d.addEventListener('visibilitychange', function () { if (!d.hidden && days && Date.now() - at > FRESH) load(); });
+  kids(); draw();
+  load().then(function (ok) {                                          // 最初は、空きのある月を開く
+    if (!ok) return; for (var x = today; x < add(today, 330); x = add(x, 1)) if (canIn(x)) { view = x.slice(0, 7); break; } calendar();
+  });
+  d.querySelectorAll('header a[href="/reserve"]').forEach(function (a) {   // 上の「Reserve｜ご予約」は選ぶ所へ戻す
+    a.addEventListener('click', function (e) { e.preventDefault(); top.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  });
+  if ('IntersectionObserver' in window) {                              // 下のボタン：ほかのボタンが見えている間は隠す
+    var seen = new Set(), io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { x.isIntersecting ? seen.add(x.target) : seen.delete(x.target); });
+      bar.classList.toggle('on', !seen.size); d.body.classList.toggle('rv-bar-on', !seen.size);
+    }, { rootMargin: '-110px 0px 0px 0px' });   // 上のメニューの裏に隠れた分は「見えていない」と数える
+    [top, $('rv-end')].forEach(function (x) { if (x) io.observe(x); });
+    d.addEventListener('DOMContentLoaded', function () { var f = d.querySelector('footer'); if (f) io.observe(f); });   // フッターはこの後ろにあるので、読み終わってから見張る
+  }
+})();
+</script>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-main">
@@ -202,7 +513,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=202612171311"></script>
-<script src="/assets/js/v3.js?v=202612171311"></script>
+<script src="/assets/js/main.js?v=202612201708"></script>
+<script src="/assets/js/v3.js?v=202612201708"></script>
 </body>
 </html>

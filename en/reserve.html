@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reserve | UBAKU Villa 宇莫別荘 | Private Villa Rental in Biei, Hokkaido</title>
-<meta name="description" content="Book UBAKU Villa 宇莫別荘 in Biei directly for the best rate. One group per day, up to 10 guests, minimum 2 nights, self check-in.">
+<meta name="description" content="Book UBAKU Villa 宇莫別荘 in Biei directly for the best rate. One group per day, up to 10 guests, stays from 2 nights, self check-in.">
 <link rel="canonical" href="https://ubakuvilla.com/en/reserve">
 <link rel="alternate" hreflang="ja" href="https://ubakuvilla.com/reserve">
 <link rel="alternate" hreflang="en" href="https://ubakuvilla.com/en/reserve">
 <link rel="alternate" hreflang="ko" href="https://ubakuvilla.com/kr/reserve">
 <link rel="alternate" hreflang="zh-Hant" href="https://ubakuvilla.com/zh-tw/reserve">
 <link rel="alternate" hreflang="x-default" href="https://ubakuvilla.com/reserve">
-<script src="/assets/js/lang.js?v=202612171311"></script>
+<script src="/assets/js/lang.js?v=202612201708"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UBAKU Villa 宇莫別荘">
 <meta property="og:title" content="Reserve | UBAKU Villa 宇莫別荘 | Private Villa Rental in Biei, Hokkaido">
-<meta property="og:description" content="Book UBAKU Villa 宇莫別荘 in Biei directly for the best rate. One group per day, up to 10 guests, minimum 2 nights, self check-in.">
+<meta property="og:description" content="Book UBAKU Villa 宇莫別荘 in Biei directly for the best rate. One group per day, up to 10 guests, stays from 2 nights, self check-in.">
 <meta property="og:url" content="https://ubakuvilla.com/en/reserve">
 <meta property="og:image" content="https://ubakuvilla.com/assets/img/ogp.jpg?v=20261128">
 <meta property="og:locale" content="en_US">
@@ -28,13 +28,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Murecho:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300&family=Noto+Sans+TC:wght@300&text=%ED%95%9C%EA%B5%AD%EC%96%B4%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css?v=202612171311">
-<link rel="stylesheet" href="/assets/css/v3.css?v=202612171311">
+<link rel="stylesheet" href="/assets/css/style.css?v=202612201708">
+<link rel="stylesheet" href="/assets/css/v3.css?v=202612201708">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UBAKU Villa 宇莫別荘", "item": "https://ubakuvilla.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Reserve", "item": "https://ubakuvilla.com/en/reserve"}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6L93L95KH4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var p={};try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('ubaku-me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('ubaku-me');if(localStorage.getItem('ubaku-me'))p.traffic_type='internal';var r=sessionStorage.getItem('ubaku-ref');if(r){sessionStorage.removeItem('ubaku-ref');p.page_referrer=r;}}catch(e){}gtag('config','G-6L93L95KH4',p);})();</script>
 </head>
-<body class="no-hero v3">
+<body class="no-hero v3 rv">
 <a class="sr-only" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="logo" href="/en/" aria-label="UBAKU Villa 宇莫別荘 home">
@@ -92,7 +92,112 @@
 </div>
 
 <main id="main">
-<!-- このページは tools/make_lang_pages.py が作る。直すときは日本語版と tools/i18n/ の訳を直す -->
+<!-- このページは tools/make_reserve.py が作る。直すときは日本語版と tools/i18n/reserve_v2.py を直す -->
+<style>
+
+body.rv.no-hero .page-head,body.rv .page-head{padding-top:clamp(92px,9vw,120px);padding-bottom:clamp(28px,3vw,44px);min-height:0}
+.rv-fields.rv-guests{grid-template-columns:1fr 1fr}
+body.rv .doc{padding-top:clamp(24px,3.4vw,48px)}
+
+.rv-top{scroll-margin-top:100px;display:grid;grid-template-columns:1.15fr 1fr;background:#fff}
+.rv-cal{padding:clamp(22px,3.4vw,48px);border-right:1px solid var(--line)}
+.rv-mhead{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.rv-mhead p{margin:0;font-size:17px;color:var(--green);font-weight:500}
+.rv-mhead button{width:48px;height:48px;border:0;background:none;color:var(--green);font-size:28px;line-height:1;cursor:pointer}
+.rv-mhead button:disabled{opacity:.25;cursor:default}
+.rv-week,.rv-days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.rv-week span{font-size:12px;color:var(--sub);padding:6px 0}
+.rv-days{row-gap:4px}
+.rv-days button{position:relative;height:48px;padding:0;border:0;background:none;font-family:var(--f-en);font-size:17px;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.rv-days button>span{position:relative}
+.rv-days button:disabled{color:#b4b8b1;text-decoration:line-through;font-weight:300;cursor:default}
+.rv-days{--sl:14px;--free:#d5e5f0;}   
+.rv-days button.free::before{content:"";position:absolute;inset:4px 0;background:var(--free)}
+.rv-days button.free:not(.e)::before{right:-1px}   
+.rv-days button.free.s::before{clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}
+.rv-days button.free.e::before{clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
+.rv-days button.free.s.e::before{clip-path:polygon(var(--sl) 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
+.rv-days button.mid::before{background:var(--green)}   
+.rv-days button.mid{color:#fff}
+.rv-days button.a::before{background:var(--green)}
+.rv-days button.a{color:#fff}
+
+.rv-days button.free.e.j::before{right:-1px;clip-path:none}
+.rv-days button.free.s.e.j::before{clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}
+.rv-days button.b::before{content:"";position:absolute;inset:4px 0;background:var(--green);clip-path:none}
+.rv-days button.b.e::before{clip-path:polygon(0 0,100% 0,calc(100% - var(--sl)) 100%,0 100%)}
+.rv-days button.b{color:#fff}
+
+.rv-days button.out::before{content:"";position:absolute;inset:4px 7px 4px -7px;border:1px dashed #6f93aa;background:#fff;transform:skewX(-19deg)}
+.rv-days button.a>span,.rv-days button.b>span{top:-5px}
+.rv-days button.a::after,.rv-days button.b::after{content:"IN";position:absolute;left:0;right:0;bottom:8px;font-size:10px;line-height:1;letter-spacing:.06em}
+.rv-days button.b::after{content:"OUT"}
+
+.rv-days button.one:not(.a):not(.b):not(.mid)>span{top:-6px}
+.rv-days button.one:not(.a):not(.b):not(.mid)::after{content:attr(data-one);position:absolute;left:-8px;right:0;bottom:8px;letter-spacing:-.03em;font-family:var(--f-body);font-size:10px;line-height:1;color:var(--green);font-weight:500;white-space:nowrap}
+.rv-days button.b.e::after{left:-6px}
+@media (hover:hover){.rv-days button.free:not(.a):not(.b):not(.mid):hover::before{background:rgba(185,151,91,.35)}}
+.rv-days button:focus-visible,.rv-mhead button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.rv-key{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0;font-size:13px;line-height:1.7;color:var(--sub)}
+.rv-key span{white-space:nowrap}
+.rv-key i{display:inline-block;width:34px;height:14px;margin:0 10px 0 3px;background:#d5e5f0;vertical-align:-2px;transform:skewX(-19deg)}
+.rv-key b{margin-right:8px;color:var(--green);font-weight:500}
+.rv-note,.rv-sum{text-align:left!important}
+.rv-note{margin:10px 0 0;font-size:13px;line-height:1.8;color:var(--sub)}
+.rv-note:empty{display:none}
+.rv-keep{display:block;color:var(--ink)}
+.rv-form{align-self:center}
+.rv-guests[hidden]{display:none}
+.rv-form{padding:clamp(22px,3.4vw,48px)}
+.rv-cal h2{font-family:var(--f-mincho);font-weight:500;font-size:clamp(19px,1.8vw,23px);letter-spacing:.06em;color:var(--green);margin:0}
+.rv-cal .best{margin:8px 0 0;font-size:13px;color:var(--gold-ink)}
+.rv-fields{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-top:22px}
+.rv-fields label{display:block;font-size:13px;color:var(--green);font-weight:500}
+.rv-box{position:relative;display:block;margin-top:6px}
+
+.rv-box input,.rv-box select{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%;height:56px;margin:0;padding:0 14px;border:1px solid #9fa99f;border-radius:0;background:#fff;color:var(--ink);font-family:inherit;font-size:17px;line-height:54px;text-align:left;cursor:pointer}
+.rv-box input::-webkit-date-and-time-value{text-align:left}
+.rv-box input.is-empty:not(:focus){color:transparent}
+.rv-box input.is-empty:not(:focus)::-webkit-datetime-edit{opacity:0}
+.rv-ph{position:absolute;left:15px;top:0;line-height:56px;font-size:17px;color:#6b736b;pointer-events:none;font-weight:300}
+.rv-box input:focus + .rv-ph,.rv-box input:not(.is-empty) + .rv-ph{display:none}
+.rv-box.sel::after{content:"";position:absolute;right:16px;top:22px;width:8px;height:8px;border-right:1px solid var(--green);border-bottom:1px solid var(--green);transform:rotate(45deg);pointer-events:none}
+.rv-box :focus-visible,.rv-go:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rv-sum{min-height:1.8em;margin:0;font-size:17px;line-height:1.7;color:var(--ink)}
+.rv-sum.err{color:#a03c2a}
+.rv-go{display:flex;align-items:center;justify-content:center;gap:14px;box-sizing:border-box;width:100%;min-height:64px;margin-top:16px;padding:12px 16px;background:var(--green);color:#fff;font-size:17px;font-weight:500;letter-spacing:.08em;text-align:center;line-height:1.5;transition:background .3s}
+.rv-go:hover{background:#1F372F;color:#fff}
+.rv-go::after{content:"→";font-weight:300}
+.rv-terms{margin:14px 0 0;font-size:13px;line-height:1.9;color:var(--sub)}
+.rv-terms b{font-weight:500;color:var(--ink)}
+.rv-skip{margin:10px 0 0;font-size:13px}
+.rv-skip a{display:inline-block;padding:8px 0;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.rv-body{margin-top:clamp(32px,4vw,56px)}
+.rv-body .rv-go{max-width:420px;margin:8px auto 0}
+
+.rv-bar{display:none}
+@media (max-width:767px){
+  .rv-top{display:block}
+  .rv-cal{padding:22px 14px 8px;border-right:0}
+  .rv-cal h2,.rv-cal .best,.rv-key,#rv-cal-plain{padding-left:8px;padding-right:8px}
+  .rv-form{padding-top:12px}
+  .rv-body .rv-go{max-width:none}
+  .rv-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(246,247,242,.96);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .35s,visibility .35s}
+  .rv-bar.on{transform:none;visibility:visible}
+  .rv-bar .rv-go{margin:0;min-height:56px;font-size:16px}
+  body.rv-bar-on .v3-top{bottom:calc(92px + env(safe-area-inset-bottom))!important}
+}
+
+body.rv .v3-fab{display:none}
+
+@media (hover:none){.rv-box input.is-empty:focus{color:transparent}.rv-box input.is-empty:focus + .rv-ph{display:block}}
+
+body.rv .before-book li{text-indent:0}
+body.rv .before-book ul li{position:relative}
+body.rv .before-book ul li::before{content:"－";position:absolute;left:0}
+@media (prefers-reduced-motion:reduce){.rv-bar{transition:none}}
+</style>
+
 <section class="page-head">
   <div class="wrap">
     <h1 class="en-title">RESERVE</h1>
@@ -101,16 +206,60 @@
 </section>
 
 <section class="doc">
-  <div class="wrap narrow">
-    <div class="reveal">
-            <div class="rs-best"><p class="ja">Book direct for the <span class="nb">best rate.</span></p></div>
-      <p>UBAKU Villa <span class="jn" lang="ja">宇莫別荘</span> is a private whole-house rental in Biei, Hokkaido, for 1 to 10 guests, one group per day. Check availability and prices with the <span class="nb">button below.</span></p>
+  <div class="wrap">
+    <div class="rv-top" id="dates">
+            <div class="rv-cal">
+        <h2 id="rv-h">Choose your dates</h2>
+        <p class="best">Book direct for the <span class="nb">best rate.</span></p>
+        <div id="rv-cal-live" hidden>
+          <div class="rv-mhead"><button type="button" id="rv-prev" aria-label="Previous month">‹</button><p id="rv-month" aria-live="polite"></p><button type="button" id="rv-next" aria-label="Next month">›</button></div>
+          <div class="rv-week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+          <div class="rv-days" id="rv-days"></div>
+          <p class="rv-key"><span><i></i>Available (2-night minimum)</span><span id="rv-one" hidden><b>1 night</b>One-night stays welcome</span></p>
+        </div>
+        <div id="rv-cal-plain">
+          <div class="rv-fields">
+            <label>Check-in<span class="rv-box"><input type="date" id="rv-in" class="is-empty"><span class="rv-ph" aria-hidden="true">Select a date</span></span></label>
+            <label>Nights<span class="rv-box sel"><select id="rv-nights"></select></span></label>
+          </div>
+        </div>
+      </div>
+            <div class="rv-form">
+        <p class="rv-sum" id="rv-sum" aria-live="polite">Select your <span class="nb">check-in date.</span></p>
+        <div class="rv-fields rv-guests" id="rv-guests" hidden>
+          <label>Adults<span class="rv-box sel"><select id="rv-ad"></select></span></label>
+          <label>Children (6–12)<span class="rv-box sel"><select id="rv-ch"></select></span></label>
+        </div>
+        <p class="rv-note" id="rv-kid" hidden>Up to 2 children aged 5 and under stay free when sharing a bed. Please add them as <span class="nb">“Infant”</span> on the <span class="nb">booking page.</span></p>
+        <p class="rv-note" id="rv-note"></p>
+        <a class="rv-go" data-go href="https://ubakuvilla.airhost.co/en/houses/773158" target="_blank" rel="noopener">Choose your dates</a>
+        <p class="rv-terms"><b>From 2 nights (1 night on some dates)</b><br><b>1–10 guests, the whole house is yours</b><br><b>Bookings are non-refundable.</b></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap narrow rv-body">
+    <div class="before-book book-steps reveal">
+      <h2>On the booking page <span class="nb">(about 3 minutes)</span></h2>
+      <ol>
+        <li><span class="st">Check the total and tap the green button.</span>
+          <p>You can still change the number of guests there. If the total shows <span class="nb">“¥0”,</span> tap <span class="nb">“Add to Cart”.</span></p></li>
+        <li><span class="st">Enter your name, email and phone number.</span>
+          <p>iCloud email addresses cannot receive the booking confirmation. Please use another address, such <span class="nb">as Gmail.</span></p></li>
+        <li><span class="st">Pay by card.</span>
+          <ul>
+            <li>You can leave the “Reservation address” fields blank. Scroll down to the <span class="nb">card fields.</span></li>
+            <li>We accept Visa, JCB, Mastercard and <span class="nb">American Express.</span></li>
+            <li>You are charged only for this stay. The note about “future payments” is a standard message from our payment <span class="nb">provider (Stripe).</span></li>
+            <li>You are charged in Japanese yen. Your card company converts the amount at its own rate. To see prices in another currency, use “Language and Currency” on the <span class="nb">booking page.</span></li>
+          </ul></li>
+      </ol>
+      <p class="steps-help">If anything is unclear, please <a class="u-link" style="color:var(--green)" href="/en/contact">contact us</a>.</p>
     </div>
 
     <div class="before-book reveal">
       <h2>Before you book</h2>
       <ul>
-        <li>Minimum stay: <strong>2 nights</strong> (one-night stays are not available).</li>
         <li>There is no public transport to the property, so a rental car is essential.</li>
         <li>Self check-in with a smart lock. There are no staff on site.</li>
         <li>Meals are not included. The kitchen, cookware and dishes are free to use.</li>
@@ -118,30 +267,9 @@
       </ul>
     </div>
 
-        <div class="before-book book-steps reveal">
-      <h2>How to book (3 steps, about 3 minutes)</h2>
-      <ol>
-        <li><span class="st">Choose your dates and number of guests.</span></li>
-        <li><span class="st">Enter your name, email and phone number.</span></li>
-        <li><span class="st">Payment</span>
-          <ul>
-            <li>You can leave the "Reservation address" fields blank. Scroll down to the <span class="nb">card fields.</span></li>
-            <li>We accept Visa, JCB, Mastercard and <span class="nb">American Express.</span></li>
-            <li>You are charged only for this stay. The note about "future payments" is a standard message from our payment <span class="nb">provider (Stripe).</span></li>
-            <li>Prices are shown in Japanese yen. Your card company converts the amount at its <span class="nb">own rate.</span></li>
-            <li>Direct-booking rates are non-refundable.</li>
-          </ul></li>
-      </ol>
-      <p class="steps-help">If anything is unclear, please <a class="u-link" style="color:var(--green)" href="/en/contact">contact us</a>.</p>
-    </div>
+    <a class="rv-go" id="rv-end" data-go href="https://ubakuvilla.airhost.co/en/houses/773158" target="_blank" rel="noopener">Choose your dates</a>
 
-    <a class="book zoom reveal" href="https://ubakuvilla.airhost.co/en/houses/773158" target="_blank" rel="noopener">
-      <img src="/assets/img/reserve-hero.webp" alt="Dining chairs by the window" width="1280" height="670">
-      <span class="btn">Check availability<small>BOOK NOW</small></span>
-    </a>
-    <p class="small-note reveal">Reservations are processed on AirHost, our booking system. Credit card payments <span class="nb">are accepted.</span></p>
-
-    <div class="before-book reveal">
+    <div class="before-book reveal" style="margin-top:clamp(40px, 5vw, 64px)">
       <h2>Long stays</h2>
       <p>Discounts are available for stays of a week or longer. Please <a class="u-link" style="color:var(--green)" href="/en/contact">contact us</a> with your dates and we will send you <span class="nb">a quote.</span></p>
     </div>
@@ -157,6 +285,188 @@
     </div>
   </div>
 </section>
+<div class="rv-bar" id="rv-bar"><a class="rv-go" data-go href="https://ubakuvilla.airhost.co/en/houses/773158" target="_blank" rel="noopener">Choose your dates</a></div>
+
+<script>
+
+(function () {
+  
+  var T = {
+    week: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], mon: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    month: function (y, m) { return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][m - 1] + ' ' + y; },
+    date: function (m, d, w) { return w + ', ' + T.mon[m - 1] + ' ' + d; },
+    day: function (m, d) { return T.mon[m - 1] + ' ' + d; },
+    nights: function (k) { return k + (k === 1 ? ' night' : ' nights'); },
+    ppl: function (k) { return k ? '' + k : 'None'; },
+    one: '1 night',
+    range: function (a, b, k) { return a + ' – ' + b + ' · ' + T.nights(k); },
+    pickIn: 'Select your check-in date.',
+    pickOut: function (a) { return 'From ' + a + '. Now select your check-out date.'; },
+    inYear: 'Please select a date within one year from today.',
+    oneOk: function (a) { return 'One-night stays are welcome on ' + a + '.'; },
+    only: function (a, k) { return 'Only these ' + T.nights(k) + ' are available from ' + a + '.'; },
+    long: 'Discounts apply to stays of a week or longer. Please contact us before booking.',
+    go0: 'Choose your dates', go1: 'See the price',
+    go2: function (a, k) { return 'See the price: ' + a + ', ' + T.nights(k); },
+    hLive: 'Choose your dates', hPlain: 'Choose your dates',
+    gone: 'Those dates are no longer available. Please choose other dates.',
+    minOut: function (n, x) { return 'The minimum stay is ' + T.nights(n) + '. Please select ' + x + ' or later for check-out.'; },
+    tooShort: function (n, x, k) { return 'The minimum stay is ' + T.nights(n) + ', so ' + x + ' cannot be booked for ' + T.nights(k) + ' only.'; },
+    noIn: function (n, x) { return 'The minimum stay is ' + T.nights(n) + ', so check-in is not available on ' + x + '. '; },
+    instead: function (y, n) { return 'You can book ' + T.nights(n) + ' from ' + y + '.'; },
+    nb: /[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+\.?|\d+ nights?/g,
+    aNo: ', not available', aIn: ', check-in', aOut: ', check-out', aOne: ', available, one night is fine', aFree: ', available', aCan: ', can be selected as check-out'
+  };
+  
+  var S = { base: 'https://ubakuvilla.airhost.co/en/houses/773158', room: '793045', min: 2, max: 60, people: 10, cur: 'JPY', kids: 6,
+           
+            api: /^localhost$/.test(location.hostname) ? 'http://localhost:8775/availability' : 'https://ubakuvilla-reserve.ubaku.workers.dev/availability' };
+  var FRESH = 90e3, d = document, $ = function (i) { return d.getElementById(i); };
+  var inp = $('rv-in'), nights = $('rv-nights'), ad = $('rv-ad'), ch = $('rv-ch'), sum = $('rv-sum'), note = $('rv-note'), top = $('dates'), bar = $('rv-bar');
+  var gos = [].slice.call(d.querySelectorAll('[data-go]'));
+  var rule = {}, days = null, at = 0, A = '', B = '', view;
+  function iso(t) { return new Date(t).toISOString().slice(0, 10); }
+  function add(s, n) { return iso(Date.parse(s) + n * 864e5); }
+  function gap(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); }
+  function say1(s) { var t = new Date(s); return T.date(t.getUTCMonth() + 1, t.getUTCDate(), T.week[t.getUTCDay()]); }
+  function short(s) { var t = new Date(s); return T.day(t.getUTCMonth() + 1, t.getUTCDate()); }
+  function setText(e, s) { if (e.textContent !== s) e.textContent = s; }
+  var today = iso(Date.now() + 9 * 3600e3);
+  view = today.slice(0, 7);
+  for (var n = S.min; n <= 14; n++) nights.add(new Option(T.nights(n), n));
+  inp.min = today; inp.max = add(today, 365);
+  for (n = 1; n <= S.people; n++) ad.add(new Option(T.ppl(n), n, n === 2, n === 2));
+
+  function open(a, b) { for (var x = a; x < b; x = add(x, 1)) if (!days || !days[x]) return false; return true; }
+  function mn(x) { return (rule.mins || {})[x] || rule.min || S.min; }
+  function mx(x) { return (rule.maxs || {})[x] || S.max; }
+  function canIn(x) { return open(x, add(x, mn(x))); }
+  function canOut(x) { var k = gap(A, x); return k >= mn(A) && k <= mx(A) && open(A, x); }
+  function has(x) { return x >= today && days && days[x] ? 1 : 0; }
+  function run(x) {
+    if (!has(x)) return null; var a = x, b = add(x, 1);
+    while (has(add(a, -1))) a = add(a, -1); while (has(b)) b = add(b, 1);
+    return { a: a, b: b };
+  }
+  function kids() {
+    var v = +ch.value || 0, m = Math.min(S.kids, S.people - ad.value); ch.length = 0;
+    for (var k = 0; k <= m; k++) ch.add(new Option(T.ppl(k), k));
+    ch.value = Math.min(v, m);
+  }
+  function range() {
+    if (days) return A && B ? { a: A, b: B } : null;
+    var a = inp.value; return !a || a < inp.min || a > inp.max ? null : { a: a, b: add(a, +nights.value) };
+  }
+  function link(r) {
+    if (!r) return S.base;
+    return S.base + '?start_date=' + r.a + '&end_date=' + r.b + '&currency=' + S.cur + (days ? '&room_id=' + S.room + '&adults=' + ad.value + '&children=' + ch.value : '') + '#booking';
+  }
+  function keep(s) { return s.replace(T.nb, '<span class="nb">$&</span>'); }
+  function calendar() {
+    var y = +view.slice(0, 4), m = +view.slice(5), box = $('rv-days'), first = Date.UTC(y, m - 1, 1), len = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    setText($('rv-month'), T.month(y, m));
+    $('rv-prev').disabled = view <= today.slice(0, 7); $('rv-next').disabled = view >= add(today, 364).slice(0, 7);
+    box.textContent = '';
+    for (var k = 1; k <= len; k++) {
+      var x = iso(first + (k - 1) * 864e5), b = d.createElement('button'), t = d.createElement('span'), v = has(x), out = A && !B && x > A && canOut(x);
+      b.type = 'button'; t.textContent = k; b.appendChild(t); b.dataset.day = x; b.dataset.one = T.one;
+      if (k === 1) b.style.gridColumnStart = new Date(first).getUTCDay() + 1;
+      b.disabled = !(v || out || x === B);
+      b.className = (v ? 'free' + (has(add(x, -1)) ? '' : ' s') + (has(add(x, 1)) ? '' : ' e') : '') + (B && x === add(B, -1) ? ' j' : '') + (v && mn(x) === 1 && canIn(x) ? ' one' : '') + (x === A ? ' a' : x === B ? (v ? ' b' : ' b e') : A && B && x > A && x < B ? ' mid' : out && !v ? ' out' : '');
+      b.setAttribute('aria-label', say1(x) + (b.disabled ? T.aNo : x === A ? T.aIn : x === B ? T.aOut : v ? (mn(x) === 1 && canIn(x) ? T.aOne : T.aFree) : T.aCan));
+      box.appendChild(b);
+    }
+  }
+  function draw() {
+    var r = range(), k = r && gap(r.a, r.b), s;
+    inp.classList.toggle('is-empty', !inp.value); sum.classList.remove('err');
+    if (r) s = T.range(say1(r.a), say1(r.b), k);
+    else if (days && A) s = T.pickOut(say1(A));
+    else s = !days && inp.value ? T.inYear : T.pickIn;
+    setText(sum, s);
+    var say = [days && r && k === 1 ? T.oneOk(say1(r.a)) : days && r && k === mn(r.a) && run(r.a).b === r.b ? T.only(say1(r.a), k) : '', k >= 7 ? T.long : ''].join(' ').trim();
+    if (note.textContent !== say) note.innerHTML = keep(say);
+    gos.forEach(function (g, i) {
+      var h = link(r), t = r ? (i ? T.go2(short(r.a), k) : T.go1) : T.go0;
+      if (g.getAttribute('href') !== h) g.setAttribute('href', h);
+      setText(g, t);
+    });
+  }
+  function load() {
+    if (!S.api) return Promise.resolve(false);
+    var c = new AbortController(), w = setTimeout(function () { c.abort(); }, 7000);
+    return fetch(S.api, { signal: c.signal }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok) throw 0; days = j.days; rule = j; at = Date.now(); return true;
+    }).catch(function () {
+      if (days && A && B) { var k = gap(A, B); if (k < S.min || k > 14) nights.add(new Option(T.nights(k), k), k < S.min ? 0 : undefined); inp.value = A; nights.value = k; }
+      days = null; return false;
+    }).then(function (ok) {
+      clearTimeout(w);
+      $('rv-cal-live').hidden = !ok; $('rv-cal-plain').hidden = ok; $('rv-guests').hidden = $('rv-kid').hidden = !ok; setText($('rv-h'), ok ? T.hLive : T.hPlain);
+      $('rv-one').hidden = !ok || !Object.keys(days).some(function (x) { return x >= today && mn(x) === 1 && canIn(x); });
+      if (ok) {
+        if (A && !(B ? canOut(B) : canIn(A))) { A = B = ''; draw(); sum.textContent = T.gone; sum.classList.add('err'); calendar(); return ok; }
+        calendar();
+      }
+      draw(); return ok;
+    });
+  }
+  function back() {
+    top.scrollIntoView({ block: 'start', behavior: 'smooth' }); sum.classList.add('err');
+    if (!days) { inp.focus({ preventScroll: true }); try { inp.showPicker(); } catch (e) {} }
+  }
+  $('rv-days').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.disabled) return;
+    var x = b.dataset.day, w = run(x), say = '';
+    if (A && !B && x > A && canOut(x)) B = x;
+    else if (x === A) A = B = '';
+    else if (!w) B = '';
+    else if (A && !B && x > A && gap(A, x) < mn(A)) say = T.minOut(mn(A), say1(add(A, mn(A))));
+    else if (canIn(x)) { A = x; B = ''; }
+    else {
+      if (!(A && B && x > A && x < B)) A = B = '';
+      var y = add(x, -1); while (y >= w.a && !canIn(y)) y = add(y, -1);
+      say = gap(w.a, w.b) < mn(x) ? T.tooShort(mn(x), say1(x), gap(w.a, w.b))
+        : T.noIn(mn(x), say1(x)) + (A || y < w.a ? '' : T.instead(say1(y), mn(y)));
+    }
+    calendar(); draw();
+    if (say) {
+      sum.innerHTML = (A && B ? '<span class="rv-keep">' + sum.textContent + '</span>' : '') + keep(say); sum.classList.add('err');
+      var q = sum.getBoundingClientRect(); if (q.bottom > innerHeight - 20) scrollBy({ top: q.bottom - innerHeight + 40, behavior: 'smooth' });
+    }
+    if (B && !say && matchMedia('(max-width:767px)').matches) d.querySelector('.rv-form').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+  function move(n) { var t = new Date(view + '-01'); t.setUTCMonth(t.getUTCMonth() + n); view = iso(t).slice(0, 7); calendar(); }
+  $('rv-prev').onclick = function () { move(-1); }; $('rv-next').onclick = function () { move(1); };
+  gos.forEach(function (g) {
+    g.addEventListener('click', function (e) {
+      if (!range()) { e.preventDefault(); back(); return; }
+      if (!days || Date.now() - at < FRESH) return;
+      e.preventDefault(); var w = window.open('', '_blank');
+      load().then(function () { var r = range(); if (r) { if (w) { w.opener = null; w.location.replace(link(r)); } else location.href = link(r); } else { if (w) w.close(); top.scrollIntoView({ block: 'start' }); } });
+    });
+  });
+  inp.addEventListener('click', function () { try { inp.showPicker(); } catch (e) {} });
+  [inp, nights].forEach(function (x) { x.addEventListener('change', draw); }); inp.addEventListener('input', draw);
+  ad.addEventListener('change', function () { kids(); draw(); }); ch.addEventListener('change', draw);
+  d.addEventListener('visibilitychange', function () { if (!d.hidden && days && Date.now() - at > FRESH) load(); });
+  kids(); draw();
+  load().then(function (ok) {
+    if (!ok) return; for (var x = today; x < add(today, 330); x = add(x, 1)) if (canIn(x)) { view = x.slice(0, 7); break; } calendar();
+  });
+  d.querySelectorAll('header a[href="/en/reserve"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); top.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  });
+  if ('IntersectionObserver' in window) {
+    var seen = new Set(), io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { x.isIntersecting ? seen.add(x.target) : seen.delete(x.target); });
+      bar.classList.toggle('on', !seen.size); d.body.classList.toggle('rv-bar-on', !seen.size);
+    }, { rootMargin: '-110px 0px 0px 0px' });
+    [top, $('rv-end')].forEach(function (x) { if (x) io.observe(x); });
+    d.addEventListener('DOMContentLoaded', function () { var f = d.querySelector('footer'); if (f) io.observe(f); });
+  }
+})();
+</script>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-main">
@@ -200,7 +510,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=202612171311"></script>
-<script src="/assets/js/v3.js?v=202612171311"></script>
+<script src="/assets/js/main.js?v=202612201708"></script>
+<script src="/assets/js/v3.js?v=202612201708"></script>
 </body>
 </html>

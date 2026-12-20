@@ -44,7 +44,7 @@
 - [特定商取引法に基づく表示](https://ubakuvilla.com/law): UBAKU Villa 宇莫別荘（北海道美瑛町）の特定商取引法に基づく表示。事業者情報、宿泊料金、キャンセル規定などを記載しています。
 - [News お知らせ](https://ubakuvilla.com/news/): 北海道美瑛の一棟貸し宿 UBAKU Villa 宇莫別荘の最新情報。美瑛のまちとのつながり、四季折々のイベント、メディア掲載、宿泊にまつわるお知らせなど、旅の前にも滞在中にも役立つ話題をお届けします。
 - [プライバシーポリシー](https://ubakuvilla.com/privacy): UBAKU Villa 宇莫別荘の個人情報の取り扱いについて。
-- [Reserve ご予約](https://ubakuvilla.com/reserve): 北海道美瑛の一棟貸し宿 UBAKU Villa 宇莫別荘のご予約。公式サイトからのご予約が最もお得です。1日1組限定、1〜10名で一棟まるごと貸切、セルフチェックインでご利用いただけます。
+- [Reserve ご予約](https://ubakuvilla.com/reserve): 北海道美瑛の一棟貸し宿 UBAKU Villa 宇莫別荘のご予約。空いている日をカレンダーで選び、料金をご確認いただけます。公式サイトからのご予約が最もお得です。1日1組限定、1〜10名で一棟まるごと貸切。
 - [Room お部屋・最大10名で貸切](https://ubakuvilla.com/room): 家族やグループで一棟まるごと貸し切れる、北海道美瑛の貸別荘 UBAKU Villa 宇莫別荘のお部屋。寝室3室と多目的室で最大10名。100インチスクリーンのリビング、フルキッチン、洗濯機つきで長期滞在にも。
 
 ## ページ（日本語） – News
@@ -59,7 +59,7 @@
 - [美瑛で一棟貸し・貸別荘を選ぶときに見る4つのこと 10人で泊まれる北海道の宿 UBAKU Villa 宇莫別荘](https://ubakuvilla.com/news/020): 美瑛で一棟貸し・貸別荘を選ぶときは、寝室と寝具の数・駐車場・キッチン・連泊のしやすさの4つを見ます。1日1組・最大10名で泊まれる UBAKU Villa 宇莫別荘を例に、寝室の内訳や10人の部屋割り、よくある質問をまとめました。
 - [宇莫別（うばくべつ）ってどんな場所？ 北海道美瑛町の地名の読み方・場所・由来と宇莫別川](https://ubakuvilla.com/news/019): 宇莫別（うばくべつ）は北海道美瑛（びえい）町の地名です。読み方、場所と美瑛駅・旭川空港からの所要時間、アイヌ語から来たとされる地名の由来、美瑛の名前の由来、宇莫別川と聖台ダム公園を、この地に建つ一棟貸しの宿がご案内します。
 - [北海道住宅産業新聞（1面）・北海道建設新聞に掲載されました 美瑛の一棟貸しの宿 UBAKU Villa 宇莫別荘の空き家再生](https://ubakuvilla.com/news/018): 北海道美瑛町の一棟貸しの宿 UBAKU Villa 宇莫別荘が、北海道建設新聞（2026年10月14日付）と北海道住宅産業新聞（2026年10月16日付 1面）で紹介されました。元農家住宅の空き家再生と、上川エリアでの取り組みが紹介されています。
-- [北海道で天の川が見える時期は？ 美瑛の星の見える宿、一棟貸しの宿で過ごす星空の夜](https://ubakuvilla.com/news/017): 北海道・美瑛で天の川が見える時期は、6月〜8月ごろの月の明るくない晴れた夜。星がよく見える条件、何時ごろから見えるか、服装、一棟貸しの宿 UBAKU Villa 宇莫別荘での星空の夜の過ごし方を、ゲストの写真とともにまとめました。
+- [北海道で天の川が見える時期は？ 美瑛の星の見える宿 一棟貸しで過ごす星空の夜](https://ubakuvilla.com/news/017): 北海道・美瑛で天の川が見える時期は、6月〜8月ごろの月の明るくない晴れた夜。星がよく見える条件、何時ごろから見えるか、服装、一棟貸しの宿 UBAKU Villa 宇莫別荘での星空の夜の過ごし方を、ゲストの写真とともにまとめました。
 - [冬の美瑛に一棟貸しで泊まる 雪景色・スキー・温泉の2泊3日モデルコース](https://ubakuvilla.com/news/016): 冬の美瑛を一棟貸しの宿で過ごすガイド。雪の丘・青い池・旭山動物園・スキー場を回る2泊3日モデルコース、所要時間の表、ホテルとのちがい、冬に気をつけることを、宿の実例とともにまとめました。
 - [旭川〜伊丹（大阪）直行便はいつからいつまで？ JALが2026年10月25日から通年運航、17年ぶりの定期便](https://ubakuvilla.com/news/015): 旭川空港と大阪（伊丹）空港を結ぶJALの直行便は、2026年10月25日から通年運航。夏だけの季節便から、1年を通して1日1往復（約2時間）の定期便になりました。旭川空港から車で約18分の一棟貸しの宿 UBAKU Villa 宇莫別荘へのアクセスも紹介します。
 - [美瑛の一棟貸し別荘 UBAKU Villa 宇莫別荘、東川町の写真家チーム「f3.0」 に撮影していただきました](https://ubakuvilla.com/news/014): 東川町を拠点に写真・映像・デザインを手がけるチーム「f3.0」に、UBAKU Villa 宇莫別荘を撮影していただきました。美瑛の森に囲まれた立地ならではの光と緑をご覧ください。
@@ -85,7 +85,7 @@
 - [Explore Biei](https://ubakuvilla.com/en/explore): How to enjoy Biei and Furano from UBAKU Villa 宇莫別荘: from the Blue Pond and Shikisai-no-Oka to slow days and long stays in Hokkaido.
 - [News & Travel Guides](https://ubakuvilla.com/en/news/): Travel guides from UBAKU Villa 宇莫別荘 in Biei, Hokkaido: model courses for 3 days, 1 week or 1 month, and how to get here.
 - [Privacy Policy](https://ubakuvilla.com/en/privacy): How UBAKU Villa 宇莫別荘 handles personal information: purposes of use, news emails and how to stop them, external services, cookies and contact.
-- [Reserve](https://ubakuvilla.com/en/reserve): Book UBAKU Villa 宇莫別荘 in Biei directly for the best rate. One group per day, up to 10 guests, minimum 2 nights, self check-in.
+- [Reserve](https://ubakuvilla.com/en/reserve): Book UBAKU Villa 宇莫別荘 in Biei directly for the best rate. One group per day, up to 10 guests, stays from 2 nights, self check-in.
 - [Room · Sleeps 10](https://ubakuvilla.com/en/room): Rooms at UBAKU Villa 宇莫別荘, a whole-house rental in Biei for families and groups of up to 10, with three bedrooms and a full kitchen.
 - [FAQ](https://ubakuvilla.com/faq/en): Questions about staying at UBAKU Villa 宇莫別荘 in Biei, Hokkaido: booking, check-in, amenities, parking and cancellations.
 - [Terms of Use & Accommodation Terms](https://ubakuvilla.com/guide/en): Terms of use and accommodation terms for UBAKU Villa 宇莫別荘, Biei, Hokkaido. Please review before booking.
