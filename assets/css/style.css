@@ -591,3 +591,9 @@ main [data-type="table"] :is(th,td){vertical-align:top}
 .prose .fig-grid figure{margin:0}
 .prose .fig-grid img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .prose .fig-grid figcaption{font-size:12px;padding-top:6px;line-height:1.5}
+
+/* フッター：ふもとごとを足した分、タブレット幅では UBAKU のサイトの並びを下の段に（2026-12-20） */
+@media (min-width:761px) and (max-width:1023px){
+  .footer-op .wrap{grid-template-columns:minmax(0,1fr)}
+  .footer-op-end{justify-items:start}
+}
