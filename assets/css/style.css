@@ -65,6 +65,7 @@ p:last-child{margin-bottom:0}
 .more{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-en);font-size:13px;letter-spacing:.08em;border-bottom:1px solid currentColor;padding-bottom:2px;white-space:nowrap}
 .more::after{content:"→";transition:transform .45s var(--ease)}
 .more:hover::after{transform:translateX(4px)}
+@media (max-width:360px){.more{white-space:normal}} /* 幅320の小さいスマホで長いリンクが横にはみ出さないように（2026-12-25） */
 
 /* ---------- ヘッダー ---------- */
 .site-header{position:fixed;inset:0 0 auto;height:var(--header-h);z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px, 2.6vw, 36px);color:var(--white);transition:background .5s ease,color .5s ease,box-shadow .5s ease}
