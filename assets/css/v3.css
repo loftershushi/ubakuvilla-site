@@ -720,3 +720,23 @@ html[lang="en"] .vc-chips li::before,html[lang="ko"] .vc-chips li::before{conten
 html[lang="en"] .vc-chips li::after,html[lang="ko"] .vc-chips li::after{content:"\201D"}
 html[lang="en"] .vc-card blockquote p,html[lang="ko"] .vc-card blockquote p{text-align:left}
 html[lang="en"] .vc-card blockquote p{letter-spacing:.02em;line-height:1.75}
+
+/* ===== 記事の表：1件ごとに細い線（2026-12-26 mashuさん「ちょっと見にくいね」。最初に使うのは 029 2月の美瑛） =====
+   .line-table＝数字の表。.ev-table＝催しの表（左に日にち、右に名前と説明。名前は大きく、説明は小さくうすい色） */
+.prose .line-table{margin-bottom:1.6em}
+.prose .line-table table{width:100%;border-collapse:collapse}
+.prose .line-table :is(th,td){padding-top:11px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.prose .line-table :is(th,td):first-child{padding-left:0}
+.prose .line-table :is(th,td) p{margin:0;line-height:1.55}
+.prose .line-table tr:first-child th{padding-top:0;font-size:13px;font-weight:500;color:var(--sub);letter-spacing:.04em}
+.prose .ev-table td:first-child{width:9.4em;white-space:nowrap;font-size:15px}
+.prose .ev-table td:first-child strong{font-weight:500;color:var(--green)}
+.prose .ev-table td strong{font-size:16px}
+.prose .ev-table td:first-child strong{font-size:15px}
+.prose .ev-table td .sub{margin-top:3px;line-height:1.6}
+.prose .ev-table td .sub span{display:inline-block;margin-right:12px}
+.prose .ev-table .ev-group th{padding-top:26px;font-size:14px;font-weight:500;color:var(--green);letter-spacing:.06em;border-bottom-color:var(--green)}
+.prose .ev-table tr:first-child.ev-group th{padding-top:4px;font-size:14px;color:var(--green);letter-spacing:.06em}
+@media (max-width:760px){.prose .ev-table td:first-child{width:7.4em;padding-inline-end:12px}}
+/* 英語の記事：リンクの文字を単語の途中で切らない（2026-12-26。style.css の .prose a は break-all。長い URL だけは途中で折る） */
+html[lang="en"] .prose a{word-break:normal;overflow-wrap:anywhere}
