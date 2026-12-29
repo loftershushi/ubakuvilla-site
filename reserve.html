@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="ko" href="https://ubakuvilla.com/kr/reserve">
 <link rel="alternate" hreflang="zh-Hant" href="https://ubakuvilla.com/zh-tw/reserve">
 <link rel="alternate" hreflang="x-default" href="https://ubakuvilla.com/reserve">
-<script src="/assets/js/lang.js?v=202612230008"></script>
+<script src="/assets/js/lang.js?v=202612292218"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UBAKU Villa 宇莫別荘">
 <meta property="og:title" content="Reserve ご予約｜UBAKU Villa 宇莫別荘｜北海道美瑛の一棟貸し別荘・貸切宿">
@@ -28,8 +28,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400&family=Murecho:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300&family=Noto+Sans+TC:wght@300&text=%ED%95%9C%EA%B5%AD%EC%96%B4%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css?v=202612230008">
-<link rel="stylesheet" href="/assets/css/v3.css?v=202612230008">
+<link rel="stylesheet" href="/assets/css/style.css?v=202612292218">
+<link rel="stylesheet" href="/assets/css/v3.css?v=202612292218">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "UBAKU Villa 宇莫別荘", "item": "https://ubakuvilla.com/"}, {"@type": "ListItem", "position": 2, "name": "Reserve ご予約", "item": "https://ubakuvilla.com/reserve"}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6L93L95KH4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());(function(){var p={};try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('ubaku-me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('ubaku-me');if(localStorage.getItem('ubaku-me'))p.traffic_type='internal';var r=sessionStorage.getItem('ubaku-ref');if(r){sessionStorage.removeItem('ubaku-ref');p.page_referrer=r;}}catch(e){}gtag('config','G-6L93L95KH4',p);})();</script>
@@ -395,16 +395,27 @@ body.rv .before-book ul li::before{content:"－";position:absolute;left:0}
       setText(g, t);
     });
   }
-  function load() {                                                    // 空き状況を読む。読めなければ日付と泊数の欄にする
+  function load(tries) {                                                    // 空き状況を読む。読めなければ日付と泊数の欄にする
     if (!S.api) return Promise.resolve(false);
-    var c = new AbortController(), w = setTimeout(function () { c.abort(); }, 7000);
-    return fetch(S.api, { signal: c.signal }).then(function (r) { return r.json(); }).then(function (j) {
-      if (!j.ok) throw 0; days = j.days; rule = j; at = Date.now(); return true;
+    function mark(x) { if (window.gtag) gtag('event', x); }
+    function get(n) {
+      var c = new AbortController(), late = 0, w = setTimeout(function () { late = 1; c.abort(); }, 7000);
+      return fetch(S.api, { signal: c.signal }).then(function (r) { return r.json(); }).then(function (j) {
+        clearTimeout(w); if (!j.ok) throw { relay: 1 }; if (n > 1) mark('calendar_retry_ok'); return j;
+      }).catch(function (e) {
+        clearTimeout(w);
+        if (n < (tries || 2)) return new Promise(function (go) { setTimeout(go, 1500); }).then(function () { return get(n + 1); });
+        mark('calendar_error_' + (late ? 'timeout' : e && e.relay ? 'airhost' : 'network')); throw e;
+      });
+    }
+    return get(1).then(function (j) {
+      var first = !days; days = j.days; rule = j; at = Date.now();
+      if (first && !A && inp.value && canIn(inp.value)) { A = inp.value; B = add(A, +nights.value); if (!canOut(B)) B = ''; view = A.slice(0, 7); }
+      return true;
     }).catch(function () {
       if (days && A && B) { var k = gap(A, B); if (k < S.min || k > 14) nights.add(new Option(T.nights(k), k), k < S.min ? 0 : undefined); inp.value = A; nights.value = k; }   // 選んだ日程を日付の欄へ引き継ぐ
       days = null; return false;
     }).then(function (ok) {
-      clearTimeout(w);
       $('rv-cal-live').hidden = !ok; $('rv-cal-plain').hidden = ok; $('rv-guests').hidden = $('rv-kid').hidden = !ok; setText($('rv-h'), ok ? T.hLive : T.hPlain);
       $('rv-one').hidden = !ok || !Object.keys(days).some(function (x) { return x >= today && mn(x) === 1 && canIn(x); });
       if (ok) {
@@ -446,7 +457,7 @@ body.rv .before-book ul li::before{content:"－";position:absolute;left:0}
       if (!range()) { e.preventDefault(); back(); return; }
       if (!days || Date.now() - at < FRESH) return;                    // 確かめたばかりなら、そのまま開く
       e.preventDefault(); var w = window.open('', '_blank');           // 先に空の画面を開き、空きを確かめてから進める
-      load().then(function () { var r = range(); if (r) { if (w) { w.opener = null; w.location.replace(link(r)); } else location.href = link(r); } else { if (w) w.close(); top.scrollIntoView({ block: 'start' }); } });
+      load(1).then(function () { var r = range(); if (r) { if (w) { w.opener = null; w.location.replace(link(r)); } else location.href = link(r); } else { if (w) w.close(); top.scrollIntoView({ block: 'start' }); } });
     });
   });
   inp.addEventListener('click', function () { try { inp.showPicker(); } catch (e) {} });
@@ -455,7 +466,7 @@ body.rv .before-book ul li::before{content:"－";position:absolute;left:0}
   d.addEventListener('visibilitychange', function () { if (!d.hidden && days && Date.now() - at > FRESH) load(); });
   kids(); draw();
   load().then(function (ok) {                                          // 最初は、空きのある月を開く
-    if (!ok) return; for (var x = today; x < add(today, 330); x = add(x, 1)) if (canIn(x)) { view = x.slice(0, 7); break; } calendar();
+    if (!ok || A) return; for (var x = today; x < add(today, 330); x = add(x, 1)) if (canIn(x)) { view = x.slice(0, 7); break; } calendar();
   });
   d.querySelectorAll('header a[href="/reserve"]').forEach(function (a) {   // 上の「Reserve｜ご予約」は選ぶ所へ戻す
     a.addEventListener('click', function (e) { e.preventDefault(); top.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
@@ -515,7 +526,7 @@ body.rv .before-book ul li::before{content:"－";position:absolute;left:0}
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=202612230008"></script>
-<script src="/assets/js/v3.js?v=202612230008"></script>
+<script src="/assets/js/main.js?v=202612292218"></script>
+<script src="/assets/js/v3.js?v=202612292218"></script>
 </body>
 </html>
