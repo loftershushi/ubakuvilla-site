@@ -740,3 +740,11 @@ html[lang="en"] .vc-card blockquote p{letter-spacing:.02em;line-height:1.75}
 @media (max-width:760px){.prose .ev-table td:first-child{width:7.4em;padding-inline-end:12px}}
 /* 英語の記事：リンクの文字を単語の途中で切らない（2026-12-26。style.css の .prose a は break-all。長い URL だけは途中で折る） */
 html[lang="en"] .prose a{word-break:normal;overflow-wrap:anywhere}
+
+/* 韓国語のトップ：幅360px以下の小さなスマホで、スキー場の長い名前（途中で折れない）に押されて時間が横にはみ出すのを防ぐ（2027-01-01） */
+@media (max-width:360px){
+  html[lang="ko"] .v3-ex-row{gap:8px}
+  html[lang="ko"] .v3-ex-list .nm{font-size:14px;letter-spacing:0}
+  html[lang="ko"] .v3-ex-list .tm{letter-spacing:0}
+  html[lang="ko"] .v3-ex-list li.is-on .v3-ex-row{padding-left:8px}
+}
